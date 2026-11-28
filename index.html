@@ -1008,6 +1008,93 @@
       display: block;
     }
 
+    /* Desplegable sobrio de pago (plegado por defecto hasta agendar o abrir manualmente) */
+    .desplegable-pago {
+      background: var(--crema-tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 0;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    .desplegable-pago > summary {
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .desplegable-pago > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .desplegable-pago > summary::after {
+      content: "Ver datos de pago";
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--crema);
+      background: var(--principal);
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .desplegable-pago > summary:hover::after {
+      background: var(--principal-hover);
+    }
+
+    .desplegable-pago[open] > summary::after {
+      content: "Ocultar datos";
+      background: transparent;
+      color: var(--tinta);
+      border: 1px solid rgba(19, 67, 73, 0.25);
+    }
+
+    .desplegable-pago-titulo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .desplegable-pago-titulo strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--tinta);
+    }
+
+    .desplegable-pago-titulo span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(19, 67, 73, 0.78);
+    }
+
+    .desplegable-pago-cuerpo {
+      padding: 0 30px 30px;
+      border-top: 1px solid var(--borde);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .desplegable-pago > summary {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 18px;
+      }
+
+      .desplegable-pago-cuerpo {
+        padding: 20px 18px 22px;
+      }
+    }
+
     /* Bloque QR Bre-B integrado */
     .bloque-qr {
       margin-top: 14px;
@@ -1456,11 +1543,18 @@
               <p class="subtitulo-seccion">Transferencia directa sin intermediarios ni recargos por comisión.</p>
             </div>
 
-            <div class="panel-interactivo">
-              <div id="aviso-reserva-ok" class="aviso-reserva-ok" role="status" aria-live="polite">
-                <strong>Solicitud de horario registrada.</strong> Realiza ahora tu transferencia por Bre-B o Nequi y envía el comprobante por WhatsApp para confirmar tu cita.
-              </div>
-              <div class="grid-pago">
+            <details id="desplegable-pago" class="desplegable-pago">
+              <summary>
+                <span class="desplegable-pago-titulo">
+                  <strong>¿Ya tienes tu horario reservado?</strong>
+                  <span>Se abre automáticamente al agendar arriba, o haz clic aquí si ya tienes cita y deseas transferir.</span>
+                </span>
+              </summary>
+              <div class="desplegable-pago-cuerpo">
+                <div id="aviso-reserva-ok" class="aviso-reserva-ok" role="status" aria-live="polite">
+                  <strong>Solicitud de horario registrada.</strong> Realiza ahora tu transferencia por Bre-B o Nequi y envía el comprobante por WhatsApp para confirmar tu cita.
+                </div>
+                <div class="grid-pago">
                 <div class="caja-nequi">
                   <div class="nequi-encabezado">
                     <h3 class="nequi-titulo">Medios de pago</h3>
@@ -1535,7 +1629,8 @@
                   </a>
                 </div>
               </div>
-            </div>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -1633,7 +1728,7 @@
             <span class="ficha-valor">50 min</span>
           </div>
         </div>
-        <a href="#pago" class="franja-btn">Ir a datos de pago</a>
+        <a href="#agendar" class="franja-btn">Agendar horario</a>
         <p class="franja-nota">Bre-B y transferencia directa · Reprogramación 24 h</p>
       </div>
     </aside>
@@ -1838,16 +1933,37 @@
       secciones.forEach((s) => obs.observe(s));
     }
 
+    // Abrir automáticamente el bloque de pago cuando se llega desde un enlace #pago o tras agendar en Cal.com
+    function abrirSeccionPago(mostrarAvisoReserva) {
+      const desplegable = document.getElementById("desplegable-pago");
+      if (desplegable) desplegable.open = true;
+      if (mostrarAvisoReserva) {
+        const aviso = document.getElementById("aviso-reserva-ok");
+        if (aviso) aviso.classList.add("visible");
+      }
+      const secPago = document.getElementById("pago");
+      if (secPago) secPago.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll('a[href="#pago"]').forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        const desplegable = document.getElementById("desplegable-pago");
+        if (desplegable) desplegable.open = true;
+      });
+    });
+
+    if (window.location.hash === "#pago") {
+      const desplegable = document.getElementById("desplegable-pago");
+      if (desplegable) desplegable.open = true;
+    }
+
     // Redirección automática gratuita al bloque #pago cuando el consultante completa la reserva en el embed de Cal.com
     window.addEventListener("message", (event) => {
       if (!event.origin || !event.origin.includes("cal.com")) return;
       const datos = event.data;
       const tipo = typeof datos === "string" ? datos : (datos && (datos.type || datos.action || datos.event));
       if (tipo && String(tipo).toLowerCase().includes("bookingsuccessful")) {
-        const aviso = document.getElementById("aviso-reserva-ok");
-        if (aviso) aviso.classList.add("visible");
-        const secPago = document.getElementById("pago");
-        if (secPago) secPago.scrollIntoView({ behavior: "smooth", block: "start" });
+        abrirSeccionPago(true);
       }
     });
 
