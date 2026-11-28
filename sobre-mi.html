@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sobre mí y mi enfoque · Juan Boya · Psicólogo clínico</title>
-  <meta name="description" content="Conoce la formación, experiencia clínica y enfoque contextual de Juan Boya, Psicólogo clínico y Mgtr. en Psicología Clínica y de la Salud en Valledupar.">
+  <meta name="description" content="Trayectoria clínica de más de 7 años, docencia universitaria y enfoque contextual de Juan David Boya Guerra, Psicólogo clínico y Mgtr. en Psicología Clínica y de la Salud en Valledupar.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,30 +17,101 @@
       margin: 22px 0;
       font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       color: var(--tinta);
-      max-width: 54ch;
+      max-width: 56ch;
     }
 
-    .formacion-item {
-      padding: 14px 0;
+    .cifras-perfil {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .cifra-item strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--principal);
+      line-height: 1.2;
+    }
+
+    .cifra-item span {
+      font-size: 0.84rem;
+      color: rgba(19, 67, 73, 0.78);
+    }
+
+    .trayectoria-item {
+      padding: 15px 0;
       border-bottom: 1px solid var(--borde);
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 16px;
       flex-wrap: wrap;
     }
 
-    .formacion-item:last-child {
+    .trayectoria-item:first-child {
+      padding-top: 0;
+    }
+
+    .trayectoria-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .formacion-anio {
-      font-size: 0.84rem;
+    .trayectoria-cargo {
+      font-weight: 700;
+      color: var(--tinta);
+      font-size: 0.98rem;
+    }
+
+    .trayectoria-inst {
+      font-size: 0.9rem;
+      color: var(--principal);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .trayectoria-desc {
+      font-size: 0.88rem;
+      color: rgba(19, 67, 73, 0.8);
+      margin-top: 4px;
+      max-width: 56ch;
+    }
+
+    .trayectoria-anio {
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--ambar-oscuro);
       white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .chips-formacion {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip-formacion {
+      font-size: 0.83rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      color: var(--tinta);
+    }
+
+    @media (max-width: 680px) {
+      .cifras-perfil {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
     }
   </style>
 </head>
@@ -65,30 +136,47 @@
       </header>
 
       <main>
+        <!-- Presentación -->
         <section style="padding-top: 42px;">
           <div class="contenedor">
             <div class="tarjeta" style="padding: clamp(26px, 4vw, 42px);">
               <div class="etiqueta-superior">
                 <span class="punto-ambar" aria-hidden="true"></span>
-                Sobre mí y mi forma de trabajar
+                Perfil profesional · T.P. 186609
               </div>
               <h1>Psicología clínica seria, explicada en palabras de <span class="acento-caligrafico">todos</span> los días.</h1>
               <p class="lead">
-                Soy <strong>Juan David Boya Guerra</strong>, psicólogo clínico, magíster en Psicología Clínica y de la Salud y docente universitario en Valledupar. Además de atender consulta particular con adultos, formo y superviso a futuros psicólogos clínicos.
+                Soy <strong>Juan David Boya Guerra</strong>, psicólogo clínico, magíster en Psicología Clínica y de la Salud y especialista en Pedagogía y Docencia. Mi trayectoria ha estado centrada de manera continua en la <strong>práctica clínica y de la salud</strong>, y hoy se complementa con la <strong>docencia universitaria</strong> en Valledupar.
               </p>
               <p style="max-width: 62ch; color: rgba(19,67,73,0.86); margin: 0;">
-                Llevo más de siete años acompañando a adultos en contextos clínicos. Mi trabajo busca unir dos cosas que a veces parecen separadas: el rigor de los métodos con respaldo científico y una conversación clara, humana y sin jerga innecesaria.
+                He trabajado durante más de siete años en atención psicológica individual, grupal y familiar dentro de instituciones prestadoras de salud, unidades de enfermedad crónica y centros de rehabilitación. En paralelo, formo y acompaño a estudiantes de psicología clínica en la Fundación Universitaria del Área Andina y la Universidad de Santander (UDES).
               </p>
+
+              <div class="cifras-perfil">
+                <div class="cifra-item">
+                  <strong>+7 años</strong>
+                  <span>de práctica clínica continua en salud</span>
+                </div>
+                <div class="cifra-item">
+                  <strong>2 universidades</strong>
+                  <span>docencia y formación en psicología clínica</span>
+                </div>
+                <div class="cifra-item">
+                  <strong>Mgtr. Clínica</strong>
+                  <span>Maestría en Psicología Clínica y de la Salud</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        <!-- Enfoque -->
         <section>
           <div class="contenedor">
             <div class="kicker">Enfoque terapéutico</div>
             <h2>¿Qué significa trabajar desde un enfoque contextual?</h2>
             <p class="lead">
-              Muchas personas llegan a consulta después de años intentando «controlar», «sacar de la cabeza» o «pensar en positivo» frente a la ansiedad, la tristeza o el bloqueo — y sienten que cuanto más luchan, más grande se vuelve el problema.
+              Mi práctica se orienta hacia las <strong>terapias contextuales de tercera generación</strong> y el enfoque cognitivo-conductual. Muchas personas llegan tras años intentando controlar o eliminar la ansiedad, la tristeza o el bloqueo — y sienten que cuanto más luchan contra lo que sienten, menos espacio queda para vivir.
             </p>
 
             <blockquote class="cita-editorial">
@@ -118,43 +206,122 @@
           </div>
         </section>
 
+        <!-- Experiencia clínica y docente -->
         <section>
           <div class="contenedor">
-            <div class="kicker">Trayectoria verificable</div>
-            <h2>Formación y experiencia</h2>
+            <div class="kicker">Experiencia verificable</div>
+            <h2>Trayectoria clínica y docente</h2>
+            <p class="lead">
+              Mi trabajo particular se apoya en años de consulta directa con población adulta en entornos reales de salud y en la actualización constante que exige enseñar psicología clínica en la universidad.
+            </p>
+
+            <div class="tarjeta" style="margin-bottom: 18px;">
+              <h3 style="margin-bottom: 16px;">Práctica clínica e instituciones de salud</h3>
+
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                  <div class="trayectoria-inst">CAFAM — Famisanar EPS</div>
+                  <div class="trayectoria-desc">Siete años de atención psicológica individual, grupal y familiar en el sistema de salud, abordando ansiedad, depresión, duelo, adaptación y dificultades emocionales en adultos.</div>
+                </div>
+                <span class="trayectoria-anio">2019 – 2026</span>
+              </div>
+
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                  <div class="trayectoria-inst">Unidad Renal RTS — Baxter (Sucursal Valledupar)</div>
+                  <div class="trayectoria-desc">Acompañamiento psicológico clínico en contexto de salud y enfermedad crónica, adherencia terapéutica y ajuste emocional.</div>
+                </div>
+                <span class="trayectoria-anio">2021 – 2022</span>
+              </div>
+
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Certificador de Discapacidad (Evaluación clínica)</div>
+                  <div class="trayectoria-inst">CENHAIC Ltda. y Dipresalud IPS</div>
+                  <div class="trayectoria-desc">Evaluación clínica en equipos multidisciplinarios de salud bajo lineamientos técnicos de certificación de discapacidad.</div>
+                </div>
+                <span class="trayectoria-anio">2023</span>
+              </div>
+
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                  <div class="trayectoria-inst">INARI — Centro de Neurociencias Aplicadas a la Rehabilitación Integral</div>
+                  <div class="trayectoria-desc">Evaluación y acompañamiento clínico en contexto de rehabilitación integral.</div>
+                </div>
+                <span class="trayectoria-anio">2019</span>
+              </div>
+            </div>
+
             <div class="tarjeta">
-              <div class="formacion-item">
+              <h3 style="margin-bottom: 16px;">Docencia universitaria en psicología clínica</h3>
+
+              <div class="trayectoria-item">
                 <div>
-                  <strong>Maestría en Psicología Clínica y de la Salud</strong>
-                  <div style="font-size:0.9rem; color:rgba(19,67,73,0.78);">Universidad del Sinú · Título otorgado</div>
+                  <div class="trayectoria-cargo">Docente Universitario</div>
+                  <div class="trayectoria-inst">Fundación Universitaria del Área Andina (Valledupar)</div>
+                  <div class="trayectoria-desc">Docencia en seminario clínico, enfoques conductuales y cognitivos, acompañamiento de prácticas profesionales clínicas y atención en ruta clínica.</div>
                 </div>
-                <span class="formacion-anio">2023 – 2026</span>
+                <span class="trayectoria-anio">2023 – Actual</span>
               </div>
-              <div class="formacion-item">
+
+              <div class="trayectoria-item">
                 <div>
-                  <strong>Especialización en Pedagogía y Docencia</strong>
-                  <div style="font-size:0.9rem; color:rgba(19,67,73,0.78);">Fundación Universitaria del Área Andina</div>
+                  <div class="trayectoria-cargo">Docente Universitario</div>
+                  <div class="trayectoria-inst">Universidad de Santander — UDES (Valledupar)</div>
+                  <div class="trayectoria-desc">Supervisión de práctica clínica, dirección de trabajos de grado y gestión académica de laboratorios de psicología.</div>
                 </div>
-                <span class="formacion-anio">2018 – 2020</span>
-              </div>
-              <div class="formacion-item">
-                <div>
-                  <strong>Psicología (Pregrado)</strong>
-                  <div style="font-size:0.9rem; color:rgba(19,67,73,0.78);">Fundación Universitaria del Área Andina · Tarjeta Profesional 186609</div>
-                </div>
-                <span class="formacion-anio">2013 – 2018</span>
-              </div>
-              <div class="formacion-item">
-                <div>
-                  <strong>Práctica clínica y docencia universitaria</strong>
-                  <div style="font-size:0.9rem; color:rgba(19,67,73,0.78);">Más de 7 años en atención clínica con adultos y docencia / supervisión clínica universitaria en Valledupar.</div>
-                </div>
-                <span class="formacion-anio">Vigente</span>
+                <span class="trayectoria-anio">2022–2023 · 2025–Actual</span>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- Formación -->
+        <section>
+          <div class="contenedor">
+            <div class="kicker">Estudios</div>
+            <h2>Formación académica y actualización clínica</h2>
+            <div class="tarjeta">
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Maestría en Psicología Clínica y de la Salud</div>
+                  <div class="trayectoria-inst">Universidad del Sinú — Elías Bechara Zainúm</div>
+                </div>
+                <span class="trayectoria-anio">2023 – 2026</span>
+              </div>
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Especialización en Pedagogía y Docencia</div>
+                  <div class="trayectoria-inst">Fundación Universitaria del Área Andina</div>
+                </div>
+                <span class="trayectoria-anio">2018 – 2020</span>
+              </div>
+              <div class="trayectoria-item">
+                <div>
+                  <div class="trayectoria-cargo">Psicología (Pregrado)</div>
+                  <div class="trayectoria-inst">Fundación Universitaria del Área Andina · Valledupar · T.P. 186609</div>
+                </div>
+                <span class="trayectoria-anio">2013 – 2018</span>
+              </div>
+
+              <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde);">
+                <div style="font-size: 0.84rem; font-weight: 700; color: var(--tinta);">Formación clínica complementaria (Fund. Univ. Cafam · Gobernación del Cesar · EduColombia)</div>
+                <div class="chips-formacion">
+                  <span class="chip-formacion">Manejo de trastornos de ansiedad</span>
+                  <span class="chip-formacion">Manejo de pacientes con depresión</span>
+                  <span class="chip-formacion">Trastornos de adaptación</span>
+                  <span class="chip-formacion">Neuropsicología clínica</span>
+                  <span class="chip-formacion">Certificación de discapacidad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alcance -->
         <section style="padding-bottom: 52px;">
           <div class="contenedor">
             <div class="grid-2">
