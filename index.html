@@ -4,1362 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juan Boya · Psicólogo clínico · Consulta para adultos</title>
-  <meta name="description" content="Psicoterapia para adultos basada en la evidencia, con enfoque contextual. Consulta online y presencial en Valledupar. Juan Boya, Psicólogo clínico, Mgtr. en Psicología Clínica y de la Salud.">
+  <meta name="description" content="Psicoterapia para adultos basada en la evidencia, con enfoque contextual. Agenda, tarifas, guía de primera consulta y recursos gratuitos. Online y presencial en Valledupar.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/suite.css">
   <style>
-    :root {
-      --tinta: #134349;
-      --principal: #1F6F78;
-      --principal-hover: #185a62;
-      --ambar: #B8722A;
-      --ambar-oscuro: #8F5518;
-      --ambar-claro: #E3A857;
-      --crema: #F4EFE6;
-      --crema-tarjeta: #FAF7F1;
-      --agua: #DCEBEA;
-      --borde: rgba(19, 67, 73, 0.14);
-      --sombra: 0 12px 30px rgba(19, 67, 73, 0.055);
-      --radio: 18px;
-      --radio-sm: 12px;
+    .hub-cabecera {
+      padding: 44px 0 16px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--tinta);
-      background-color: var(--crema);
-      background-image:
-        radial-gradient(rgba(19, 67, 73, 0.03) 1px, transparent 0);
-      background-size: 26px 26px;
-      line-height: 1.65;
-      font-size: 16px;
-      text-align: left;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: var(--principal);
-      text-decoration: none;
-    }
-
-    /* =====================================================================
-       LAYOUT EDITORIAL ASIMÉTRICO: ~72 % izquierda / ~28 % franja derecha fija
-       ===================================================================== */
-    .layout-editorial {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 450px);
-      min-height: 100vh;
-      align-items: start;
-    }
-
-    .columna-principal {
-      min-width: 0;
-      border-right: 1px solid var(--borde);
+    .hub-perfil {
       display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .contenedor {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 clamp(24px, 4.2vw, 56px);
-    }
-
-    /* Franja lateral derecha con acuarela a sangre (fija al hacer scroll) */
-    .franja-derecha {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      background-color: var(--tinta);
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(19, 67, 73, 0.80) 0%,
-          rgba(19, 67, 73, 0.42) 24%,
-          rgba(19, 67, 73, 0.04) 48%,
-          rgba(19, 67, 73, 0.14) 64%,
-          rgba(19, 67, 73, 0.88) 100%
-        ),
-        url('assets/franja-acuarela.webp');
-      background-size: cover;
-      background-position: center;
-      color: var(--crema);
-      padding: 28px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .franja-superior {
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 18px;
+      margin-bottom: 22px;
     }
 
-    .franja-marca {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .franja-marca img {
-      height: 44px;
-      width: auto;
-    }
-
-    .franja-etiqueta {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ambar-claro);
-      border: 1px solid rgba(227, 168, 87, 0.45);
-      background: rgba(19, 67, 73, 0.42);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Índice compacto en 2 columnas arriba para dejar el centro de la acuarela despejado */
-    .franja-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(244, 239, 230, 0.18);
-    }
-
-    .franja-nav a {
-      color: rgba(244, 239, 230, 0.82);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 5px 8px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .franja-nav a::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(244, 239, 230, 0.35);
-      flex-shrink: 0;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
-
-    .franja-nav a:hover,
-    .franja-nav a.activo {
-      color: var(--crema);
-      background: rgba(19, 67, 73, 0.48);
-    }
-
-    .franja-nav a.activo::before {
-      background: var(--ambar-claro);
-      transform: scale(1.3);
-    }
-
-    /* Ficha viva en la parte inferior de la franja */
-    .franja-ficha {
-      background: rgba(19, 67, 73, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(244, 239, 230, 0.2);
-      border-radius: 16px;
-      padding: 18px 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-    }
-
-    .franja-ficha-titulo {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ambar-claro);
-      margin: 0;
-    }
-
-    .franja-ficha-datos {
-      display: grid;
-      gap: 7px;
-      font-size: 0.86rem;
-    }
-
-    .ficha-fila {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      border-bottom: 1px solid rgba(244, 239, 230, 0.12);
-      padding-bottom: 6px;
-    }
-
-    .ficha-fila:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .ficha-clave {
-      color: rgba(244, 239, 230, 0.76);
-    }
-
-    .ficha-valor {
-      color: var(--crema);
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .ficha-valor-ambar {
-      color: var(--ambar-claro);
-      font-weight: 700;
-    }
-
-    .franja-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: var(--ambar);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .franja-btn:hover {
-      background: var(--ambar-oscuro);
-    }
-
-    .franja-nota {
-      margin: 0;
-      font-size: 0.76rem;
-      color: rgba(244, 239, 230, 0.75);
-      text-align: center;
-    }
-
-    /* Barra superior dentro de la columna izquierda */
-    .barra {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 239, 230, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--borde);
-    }
-
-    .barra-interna {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 13px 0;
-    }
-
-    .marca-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--tinta);
-    }
-
-    .marca-nav img {
-      height: 40px;
-      width: auto;
-    }
-
-    .marca-texto {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.22;
-    }
-
-    .marca-nombre {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: 1.06rem;
-      letter-spacing: -0.01em;
-    }
-
-    .marca-sub {
-      font-size: 0.79rem;
-      color: rgba(19, 67, 73, 0.78);
-    }
-
-    .barra-acciones {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .barra-enlace {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--tinta);
-      opacity: 0.85;
-    }
-
-    .barra-enlace:hover {
-      opacity: 1;
-      color: var(--principal);
-    }
-
-    .nav-cta {
-      background: var(--principal);
-      color: var(--crema);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: background 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--principal-hover);
-    }
-
-    /* Hero limpio alineado a la izquierda */
-    .hero {
-      padding: 46px 0 34px;
-    }
-
-    .hero-tarjeta {
-      background: var(--crema-tarjeta);
+    .hub-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
       border: 1px solid var(--borde);
-      border-radius: 24px;
-      padding: 44px 44px;
       box-shadow: var(--sombra);
-      position: relative;
-      overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .hero-tarjeta::after {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, rgba(220, 235, 234, 0.72) 0%, rgba(220, 235, 234, 0) 70%);
-      pointer-events: none;
-    }
-
-    .etiqueta-superior {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ambar-oscuro);
-      margin-bottom: 16px;
-    }
-
-    .punto-ambar {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ambar);
-      display: inline-block;
-    }
-
-    h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(2.05rem, 3.6vw, 3.1rem);
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-      margin: 0 0 18px;
-      max-width: 22ch;
-      color: var(--tinta);
-    }
-
-    .acento-caligrafico {
-      font-family: 'Great Vibes', cursive;
-      font-weight: 400;
-      color: var(--ambar);
-      font-size: 1.24em;
-      line-height: 0.9;
-      padding-right: 4px;
-    }
-
-    .hero-lead {
-      font-size: 1.06rem;
-      color: rgba(19, 67, 73, 0.86);
-      max-width: 62ch;
-      margin: 0 0 26px;
-    }
-
-    .credenciales {
+    .hub-credenciales {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 0.9rem;
-      color: rgba(19, 67, 73, 0.84);
-      margin-bottom: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--borde);
+      gap: 6px 16px;
+      font-size: 0.88rem;
+      color: rgba(19, 67, 73, 0.8);
+      margin-top: 6px;
     }
 
-    .acciones-hero {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      font-family: inherit;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primario {
-      background: var(--principal);
-      color: var(--crema);
-    }
-
-    .btn-primario:hover {
-      background: var(--principal-hover);
-    }
-
-    .btn-secundario {
-      background: transparent;
-      color: var(--tinta);
-      border-color: rgba(19, 67, 73, 0.28);
-    }
-
-    .btn-secundario:hover {
-      background: var(--agua);
-      border-color: var(--principal);
-    }
-
-    .btn-ambar {
-      background: var(--ambar);
-      color: #fff;
-    }
-
-    .btn-ambar:hover {
-      background: var(--ambar-oscuro);
-    }
-
-    /* Enlaces rápidos tipo hub */
-    .hub-rapido {
+    .redes-fila {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 22px;
     }
 
-    .chip-enlace {
+    .chip-red {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--crema);
-      border: 1px solid var(--borde);
-      color: var(--tinta);
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .chip-enlace:hover {
-      background: var(--agua);
-      border-color: var(--principal);
-    }
-
-    /* Secciones */
-    section {
-      padding: 36px 0;
-    }
-
-    .encabezado-seccion {
-      margin-bottom: 24px;
-    }
-
-    .kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ambar-oscuro);
-      margin-bottom: 6px;
-    }
-
-    h2 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      line-height: 1.22;
-      margin: 0 0 8px;
-      color: var(--tinta);
-    }
-
-    .subtitulo-seccion {
-      margin: 0;
-      color: rgba(19, 67, 73, 0.82);
-      max-width: 62ch;
-    }
-
-    /* Pasos del proceso */
-    .grid-pasos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .paso {
-      background: var(--crema-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 24px;
-    }
-
-    .paso-num {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: var(--ambar);
-      margin-bottom: 8px;
-      line-height: 1;
-    }
-
-    .paso h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.08rem;
-      margin: 0 0 8px;
-      font-weight: 600;
-    }
-
-    .paso p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: rgba(19, 67, 73, 0.84);
-    }
-
-    /* Para quién es / no es */
-    .grid-alcance {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .caja-alcance {
-      border-radius: var(--radio);
-      padding: 26px 26px;
-      border: 1px solid var(--borde);
-    }
-
-    .caja-si {
-      background: var(--agua);
-    }
-
-    .caja-no {
-      background: var(--crema-tarjeta);
-    }
-
-    .caja-alcance h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.14rem;
-      margin: 0 0 12px;
-    }
-
-    .lista-limpia {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 10px;
-      font-size: 0.94rem;
-    }
-
-    .lista-limpia li {
-      position: relative;
-      padding-left: 20px;
-    }
-
-    .lista-limpia li::before {
-      content: "•";
-      position: absolute;
-      left: 4px;
-      color: var(--ambar);
-      font-weight: 700;
-    }
-
-    /* Tarifas */
-    .grid-tarifas {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .tarjeta-plan {
-      background: var(--crema-tarjeta);
-      border: 1.5px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 28px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
-    }
-
-    .tarjeta-plan.seleccionada {
-      border-color: var(--principal);
-      box-shadow: 0 12px 28px rgba(31, 111, 120, 0.12);
-    }
-
-    .tarjeta-plan.destacada {
-      background: #fffdf9;
-    }
-
-    .insignia {
-      display: inline-block;
-      align-self: flex-start;
-      background: rgba(184, 114, 42, 0.13);
-      color: var(--ambar-oscuro);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .tarjeta-plan h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.36rem;
-      margin: 0 0 6px;
-    }
-
-    .plan-desc {
-      font-size: 0.94rem;
-      color: rgba(19, 67, 73, 0.8);
-      margin: 0 0 18px;
-    }
-
-    .precio-bloque {
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--borde);
-    }
-
-    .precio-anterior {
-      font-size: 0.88rem;
-      color: rgba(19, 67, 73, 0.55);
-      text-decoration: line-through;
-      margin-right: 8px;
-    }
-
-    .precio-actual {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--tinta);
-      letter-spacing: -0.02em;
-    }
-
-    .precio-moneda {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: rgba(19, 67, 73, 0.7);
-      margin-left: 4px;
-    }
-
-    .precio-detalle {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--ambar-oscuro);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .plan-beneficios {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 22px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.93rem;
-    }
-
-    .plan-beneficios li {
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .plan-beneficios li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--principal);
-      font-weight: 700;
-    }
-
-    .reglas-cortas {
-      margin-top: 18px;
-      padding: 16px 20px;
-      border-radius: var(--radio-sm);
-      background: rgba(220, 235, 234, 0.58);
-      border: 1px solid var(--borde);
-      font-size: 0.9rem;
-      color: rgba(19, 67, 73, 0.9);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 22px;
-    }
-
-    /* Paneles interactivos Agenda y Pago */
-    .panel-interactivo {
-      background: var(--crema-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: var(--sombra);
-    }
-
-    .controles-fila {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px 26px;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--borde);
-    }
-
-    .grupo-selector {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .grupo-selector label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: rgba(19, 67, 73, 0.72);
-    }
-
-    .segmentado {
-      display: inline-flex;
-      background: var(--crema);
-      border: 1px solid var(--borde);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .segmentado button {
-      border: none;
-      background: transparent;
-      color: var(--tinta);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
       padding: 8px 14px;
       border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .segmentado button.activo {
-      background: var(--principal);
-      color: var(--crema);
-    }
-
-    .agenda-marco {
-      border-radius: var(--radio);
-      overflow: hidden;
-      border: 1px solid var(--borde);
-      background: #fff;
-      min-height: 540px;
-    }
-
-    .agenda-marco iframe {
-      width: 100%;
-      height: 580px;
-      border: 0;
-      display: block;
-    }
-
-    .agenda-confirmada {
-      display: none;
-      background: var(--agua);
-      border: 1.5px solid var(--principal);
-      border-radius: var(--radio);
-      padding: 26px 28px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .agenda-confirmada.visible {
-      display: flex;
-    }
-
-    .agenda-confirmada h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      margin: 0 0 6px;
-      font-size: 1.2rem;
-      color: var(--tinta);
-    }
-
-    .agenda-confirmada p {
-      margin: 0;
-      font-size: 0.94rem;
-      max-width: 54ch;
-      color: rgba(19, 67, 73, 0.88);
-    }
-
-    .agenda-alternativa {
-      background: var(--agua);
-      border-radius: var(--radio);
-      padding: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .agenda-alternativa h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      margin: 0 0 6px;
-      font-size: 1.22rem;
-    }
-
-    .agenda-alternativa p {
-      margin: 0;
-      font-size: 0.94rem;
-      max-width: 56ch;
-      color: rgba(19, 67, 73, 0.88);
-    }
-
-    /* Caja de pago Nequi */
-    .grid-pago {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .caja-nequi {
-      background: var(--crema);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 24px;
-    }
-
-    .nequi-encabezado {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .nequi-titulo {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .etiqueta-cero {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--principal);
-      background: var(--agua);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .dato-copiable {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       background: var(--crema-tarjeta);
       border: 1px solid var(--borde);
-      border-radius: var(--radio-sm);
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .dato-etiqueta {
-      font-size: 0.78rem;
-      color: rgba(19, 67, 73, 0.7);
-      display: block;
-    }
-
-    .dato-valor {
-      font-weight: 700;
-      font-size: 1.06rem;
       color: var(--tinta);
-      letter-spacing: 0.01em;
-    }
-
-    .btn-copiar {
-      border: 1px solid rgba(19, 67, 73, 0.25);
-      background: var(--crema);
-      color: var(--tinta);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn-copiar:hover {
-      background: var(--agua);
-      border-color: var(--principal);
-    }
-
-    .btn-copiar.copiado {
-      background: var(--principal);
-      color: var(--crema);
-      border-color: var(--principal);
-    }
-
-    .caja-confirmar {
-      background: var(--tinta);
-      color: var(--crema);
-      border-radius: var(--radio);
-      padding: 32px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .caja-confirmar .btn-ambar {
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    .caja-confirmar h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.2rem;
-      margin: 0 0 8px;
-      color: var(--crema);
-    }
-
-    .caja-confirmar p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: rgba(244, 239, 230, 0.86);
-    }
-
-    .resumen-seleccion {
-      background: rgba(244, 239, 230, 0.1);
-      border: 1px solid rgba(244, 239, 230, 0.18);
-      border-radius: var(--radio-sm);
-      padding: 12px 14px;
-      font-size: 0.89rem;
-      display: grid;
-      gap: 4px;
-    }
-
-    .resumen-seleccion strong {
-      color: var(--ambar-claro);
-    }
-
-    .caja-pasarela-extra {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--borde);
-      display: none;
-    }
-
-    .caja-pasarela-extra.visible {
-      display: block;
-    }
-
-    .aviso-reserva-ok {
-      display: none;
-      margin-bottom: 18px;
-      padding: 14px 18px;
-      border-radius: var(--radio-sm);
-      background: var(--agua);
-      border: 1.5px solid var(--principal);
-      color: var(--tinta);
-      font-size: 0.94rem;
-    }
-
-    .aviso-reserva-ok.visible {
-      display: block;
-    }
-
-    /* Desplegable sobrio de pago (plegado por defecto hasta agendar o abrir manualmente) */
-    .desplegable-pago {
-      background: var(--crema-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: 20px;
-      padding: 0;
-      box-shadow: var(--sombra);
-      overflow: hidden;
-    }
-
-    .desplegable-pago > summary {
-      padding: 24px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .desplegable-pago > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .desplegable-pago > summary::after {
-      content: "Ver datos de pago";
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--crema);
-      background: var(--principal);
-      padding: 10px 18px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.2s ease;
-    }
-
-    .desplegable-pago > summary:hover::after {
-      background: var(--principal-hover);
-    }
-
-    .desplegable-pago[open] > summary::after {
-      content: "Ocultar datos";
-      background: transparent;
-      color: var(--tinta);
-      border: 1px solid rgba(19, 67, 73, 0.25);
-    }
-
-    .desplegable-pago-titulo {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .desplegable-pago-titulo strong {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--tinta);
-    }
-
-    .desplegable-pago-titulo span {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: rgba(19, 67, 73, 0.78);
-    }
-
-    .desplegable-pago-cuerpo {
-      padding: 0 30px 30px;
-      border-top: 1px solid var(--borde);
-      padding-top: 24px;
-    }
-
-    @media (max-width: 780px) {
-      .desplegable-pago > summary {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px 18px;
-      }
-
-      .desplegable-pago-cuerpo {
-        padding: 20px 18px 22px;
-      }
-    }
-
-    /* Bloque QR Bre-B integrado */
-    .bloque-qr {
-      margin-top: 14px;
-      padding: 16px;
-      background: var(--crema-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio-sm);
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .qr-marco {
-      background: #ffffff;
-      border: 1px solid rgba(19, 67, 73, 0.16);
-      border-radius: 12px;
-      padding: 6px;
-      flex-shrink: 0;
-      width: 152px;
-      height: 152px;
-    }
-
-    .qr-marco img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-
-    .qr-info {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .qr-titulo {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.02rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--tinta);
-    }
-
-    .qr-texto {
-      margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: rgba(19, 67, 73, 0.8);
-    }
-
-    .btn-descargar-qr {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid rgba(19, 67, 73, 0.25);
-      background: var(--crema);
-      color: var(--tinta);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 8px;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn-descargar-qr:hover {
-      background: var(--agua);
-      border-color: var(--principal);
-    }
-
-    @media (max-width: 560px) {
-      .bloque-qr {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* Preguntas frecuentes */
-    .faq-lista {
-      display: grid;
-      gap: 10px;
-    }
-
-    details {
-      background: var(--crema-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio-sm);
-      padding: 16px 20px;
-    }
-
-    summary {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: 1.04rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      font-family: 'Inter', sans-serif;
-      font-size: 1.3rem;
-      color: var(--ambar);
+      font-size: 0.86rem;
       font-weight: 500;
-      line-height: 1;
+      transition: background 0.18s, border-color 0.18s;
     }
 
-    details[open] summary::after {
-      content: "−";
+    .chip-red:hover {
+      background: var(--agua);
+      border-color: var(--principal);
     }
 
-    details p {
-      margin: 12px 0 0;
-      font-size: 0.94rem;
+    .aviso-urgencias {
+      margin-top: 28px;
+      padding: 15px 18px;
+      border-radius: var(--radio-sm);
+      background: rgba(220, 235, 234, 0.55);
+      border: 1px solid var(--borde);
+      font-size: 0.86rem;
       color: rgba(19, 67, 73, 0.86);
-      max-width: 66ch;
-    }
-
-    /* Pie */
-    footer {
-      margin-top: auto;
-      background: var(--tinta);
-      color: rgba(244, 239, 230, 0.88);
-      padding: 38px 0 34px;
-    }
-
-    .pie-grid {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .pie-logo {
-      height: 52px;
-      width: auto;
-    }
-
-    .pie-nombre {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.12rem;
-      color: var(--crema);
-      margin: 0 0 4px;
-    }
-
-    .pie-datos {
-      font-size: 0.9rem;
-      margin: 0 0 14px;
-      color: rgba(244, 239, 230, 0.82);
-    }
-
-    .pie-avisos {
-      border-top: 1px solid rgba(244, 239, 230, 0.16);
-      padding-top: 14px;
-      font-size: 0.82rem;
-      color: rgba(244, 239, 230, 0.72);
-      display: grid;
-      gap: 6px;
-    }
-
-    .pie-avisos p {
-      margin: 0;
-      max-width: 72ch;
-    }
-
-    /* Responsive tablet y móvil: se oculta la franja fija para priorizar agilidad */
-    @media (max-width: 1079px) {
-      .layout-editorial {
-        grid-template-columns: 1fr;
-      }
-
-      .columna-principal {
-        border-right: none;
-      }
-
-      .franja-derecha {
-        display: none;
-      }
-    }
-
-    @media (max-width: 780px) {
-      .contenedor {
-        padding: 0 18px;
-      }
-
-      .barra-enlace {
-        display: none;
-      }
-
-      .hero {
-        padding: 24px 0 20px;
-      }
-
-      .hero-tarjeta {
-        padding: 26px 22px;
-        border-radius: 18px;
-      }
-
-      .grid-pasos,
-      .grid-alcance,
-      .grid-tarifas,
-      .grid-pago {
-        grid-template-columns: 1fr;
-      }
-
-      .panel-interactivo {
-        padding: 22px 18px;
-      }
-
-      .pie-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
     }
   </style>
 </head>
 <body>
-
   <div class="layout-editorial">
-
-    <!-- ================================================================
-         COLUMNA IZQUIERDA (~72 %): CONTENIDO EDITORIAL AMPLIO Y LIMPIO
-         ================================================================ -->
     <div class="columna-principal">
       <header class="barra">
         <div class="contenedor barra-interna">
-          <a href="#inicio" class="marca-nav" aria-label="Inicio · Juan Boya">
+          <a href="index.html" class="marca-nav" aria-label="Inicio · Juan Boya">
             <img src="assets/logo-tinta.png" alt="Monograma Jb">
             <span class="marca-texto">
               <span class="marca-nombre">Juan Boya</span>
@@ -1367,342 +90,88 @@
             </span>
           </a>
           <div class="barra-acciones">
-            <a href="#tarifas" class="barra-enlace">Tarifas</a>
-            <a href="#pago" class="barra-enlace">Datos de pago</a>
-            <a href="#agendar" class="nav-cta">Agendar</a>
+            <a href="sobre-mi.html" class="barra-enlace">Sobre mí</a>
+            <a href="primera-consulta.html" class="barra-enlace">Primera consulta</a>
+            <a href="consulta.html" class="nav-cta">Agendar</a>
           </div>
         </div>
       </header>
 
-      <main id="inicio">
-        <!-- Hero -->
-        <section class="hero" data-sec="inicio">
+      <main>
+        <section class="hub-cabecera">
           <div class="contenedor">
-            <div class="hero-tarjeta">
-              <div class="etiqueta-superior">
-                <span class="punto-ambar" aria-hidden="true"></span>
-                Psicoterapia para adultos · Online y Valledupar
+            <div class="tarjeta" style="padding: clamp(26px, 4vw, 42px);">
+              <div class="hub-perfil">
+                <img src="assets/favicon.png" alt="Logo Jb" class="hub-avatar">
+                <div>
+                  <div class="etiqueta-superior" style="margin-bottom:4px;">
+                    <span class="punto-ambar" aria-hidden="true"></span>
+                    Online y presencial · Valledupar
+                  </div>
+                  <div class="hub-credenciales">
+                    <span><strong>Juan Boya</strong> · Psicólogo clínico</span>
+                    <span>Mgtr. en Psicología Clínica y de la Salud</span>
+                    <span>Docente universitario · T.P. 186609</span>
+                  </div>
+                </div>
               </div>
+
               <h1>Dejar de pelear con lo que sientes y volver a lo que <span class="acento-caligrafico">importa</span>.</h1>
-              <p class="hero-lead">
-                Acompañamiento psicológico basado en la evidencia para adultos cansados de luchar contra la ansiedad, la tristeza o el bloqueo. Un espacio claro, activo y sin jerga innecesaria.
+              <p class="lead" style="margin-bottom: 10px;">
+                Psicoterapia para adultos basada en la evidencia. Elige abajo por dónde quieres empezar.
               </p>
 
-              <div class="credenciales">
-                <span><strong>Juan Boya</strong> · Psicólogo clínico</span>
-                <span>Mgtr. en Psicología Clínica y de la Salud</span>
-                <span>Docente universitario</span>
-                <span>T.P. 186609</span>
-              </div>
-
-              <div class="acciones-hero">
-                <a href="#agendar" class="btn btn-primario">Agendar primera consulta</a>
-                <a href="#tarifas" class="btn btn-secundario">Ver tarifas y paquete</a>
-              </div>
-
-              <div class="hub-rapido" aria-label="Accesos directos">
-                <a id="enlace-instagram" href="#" class="chip-enlace" target="_blank" rel="noopener" style="display:none;">Instagram</a>
-                <a id="enlace-whatsapp-hero" href="#" class="chip-enlace" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-                <a href="#pago" class="chip-enlace">Datos de pago</a>
-                <a href="#preguntas" class="chip-enlace">Preguntas frecuentes</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Proceso y alcance -->
-        <section id="consulta" data-sec="consulta">
-          <div class="contenedor">
-            <div class="encabezado-seccion">
-              <div class="kicker">Cómo funciona</div>
-              <h2>Qué puedes esperar del proceso</h2>
-              <p class="subtitulo-seccion">Sin promesas irreales ni plazos mágicos: trabajamos con objetivos concretos que revisamos juntos.</p>
-            </div>
-
-            <div class="grid-pasos">
-              <article class="paso">
-                <div class="paso-num">01</div>
-                <h3>Eliges horario y modalidad</h3>
-                <p>Atención <strong>online</strong> (videollamada privada desde cualquier ciudad de Colombia) o <strong>presencial en Valledupar</strong>.</p>
-              </article>
-              <article class="paso">
-                <div class="paso-num">02</div>
-                <h3>Primera consulta (50 min)</h3>
-                <p>Exploramos qué te trae a consulta, cómo ha estado funcionando lo que has intentado y definimos un punto de partida claro.</p>
-              </article>
-              <article class="paso">
-                <div class="paso-num">03</div>
-                <h3>Plan de trabajo activo</h3>
-                <p>Acordamos objetivos realistas y herramientas prácticas basadas en enfoques contextuales y cognitivo-conductuales.</p>
-              </article>
-            </div>
-
-            <div class="grid-alcance">
-              <div class="caja-alcance caja-si">
-                <h3>Este espacio es para ti si…</h3>
-                <ul class="lista-limpia">
-                  <li>Eres adulto y sientes agotamiento por intentar controlar o evitar pensamientos y emociones difíciles.</li>
-                  <li>Buscas un proceso terapéutico serio, con respaldo en la evidencia y participación activa entre sesiones.</li>
-                  <li>Quieres hacer más espacio en tu vida para lo que valoras (relaciones, trabajo, salud, proyectos).</li>
-                </ul>
-              </div>
-              <div class="caja-alcance caja-no">
-                <h3>No es el espacio adecuado si…</h3>
-                <ul class="lista-limpia">
-                  <li>Estás en una situación de urgencia o crisis inmediata (en ese caso acude a urgencias o llama al 123 / Línea 192 opción 4).</li>
-                  <li>Buscas psicoterapia para niños o adolescentes (esta consulta atiende únicamente a adultos).</li>
-                  <li>Necesitas un certificado, concepto pericial o diagnóstico en una sola cita.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Tarifas -->
-        <section id="tarifas" data-sec="tarifas">
-          <div class="contenedor">
-            <div class="encabezado-seccion">
-              <div class="kicker">Honorarios · Colombia</div>
-              <h2>Tarifas claras desde el primer día</h2>
-              <p class="subtitulo-seccion">Selecciona la opción que prefieras para actualizar los datos exactos de reserva y pago.</p>
-            </div>
-
-            <div class="grid-tarifas">
-              <article class="tarjeta-plan seleccionada" id="plan-individual" data-plan="individual">
-                <div>
-                  <span class="insignia">Pago por sesión</span>
-                  <h3>Sesión individual</h3>
-                  <p class="plan-desc">Ideal para iniciar tu primera consulta de evaluación o continuar sesión a sesión.</p>
-                  <div class="precio-bloque">
-                    <span class="precio-actual">$100.000</span><span class="precio-moneda">COP</span>
-                    <span class="precio-detalle">Sesión de 50 minutos · Online o presencial</span>
-                  </div>
-                  <ul class="plan-beneficios">
-                    <li>Duración de 50 minutos</li>
-                    <li>Modalidad online o presencial en Valledupar</li>
-                    <li>Transferencia directa sin comisiones</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-secundario js-elegir-plan" data-plan="individual">
-                  Elegir sesión individual
-                </button>
-              </article>
-
-              <article class="tarjeta-plan destacada" id="plan-paquete" data-plan="paquete3">
-                <div>
-                  <span class="insignia">15 % de descuento</span>
-                  <h3>Paquete de 3 sesiones</h3>
-                  <p class="plan-desc">Pensado para sostener continuidad durante evaluación, encuadre e inicio del proceso.</p>
-                  <div class="precio-bloque">
-                    <span class="precio-anterior">$300.000</span>
-                    <span class="precio-actual">$255.000</span><span class="precio-moneda">COP</span>
-                    <span class="precio-detalle">Ahorras $45.000 · $85.000 por sesión</span>
-                  </div>
-                  <ul class="plan-beneficios">
-                    <li>3 sesiones de 50 minutos cada una</li>
-                    <li>Vigencia de 60 días desde el pago</li>
-                    <li>Modalidad online o presencial en Valledupar</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-primario js-elegir-plan" data-plan="paquete3">
-                  Elegir paquete de 3 sesiones
-                </button>
-              </article>
-            </div>
-
-            <div class="reglas-cortas">
-              <span><strong>Duración:</strong> 50 minutos por sesión.</span>
-              <span><strong>Reserva:</strong> el horario se confirma con el pago previo.</span>
-              <span><strong>Reprogramación:</strong> sin costo avisando con mínimo 24 horas de anticipación.</span>
-              <span><strong>Vigencia del paquete:</strong> 60 días calendario.</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Agenda -->
-        <section id="agendar" data-sec="agendar">
-          <div class="contenedor">
-            <div class="encabezado-seccion">
-              <div class="kicker">Paso 1 · Horario</div>
-              <h2>Agenda tu consulta</h2>
-              <p class="subtitulo-seccion">Elige tu modalidad y el plan antes de reservar tu horario.</p>
-            </div>
-
-            <div class="panel-interactivo">
-              <div class="controles-fila">
-                <div class="grupo-selector">
-                  <label>Opción elegida</label>
-                  <div class="segmentado" role="group" aria-label="Seleccionar plan">
-                    <button type="button" class="activo js-seg-plan" data-plan="individual">Individual ($100.000)</button>
-                    <button type="button" class="js-seg-plan" data-plan="paquete3">Paquete 3 ($255.000)</button>
-                  </div>
-                </div>
-
-                <div class="grupo-selector">
-                  <label>Modalidad</label>
-                  <div class="segmentado" role="group" aria-label="Seleccionar modalidad">
-                    <button type="button" class="activo js-seg-mod" data-mod="Online (videollamada)">Online</button>
-                    <button type="button" class="js-seg-mod" data-mod="Presencial en Valledupar">Presencial · Valledupar</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="bloque-cal" class="agenda-marco" style="display:none;">
-                <iframe id="iframe-cal" title="Agenda de citas · Juan Boya" loading="lazy"></iframe>
-              </div>
-
-              <div id="bloque-agenda-ok" class="agenda-confirmada" role="status" aria-live="polite">
-                <div>
-                  <h3>Solicitud de horario enviada</h3>
-                  <p>Tu horario quedó apartado mientras confirmamos el pago. Continúa abajo en el <strong>Paso 2</strong> para transferir y enviar tu comprobante por WhatsApp.</p>
-                </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <a href="#pago" class="btn btn-primario">Ir a datos de pago</a>
-                  <button type="button" id="btn-volver-cal" class="btn btn-secundario">Ver calendario de nuevo</button>
-                </div>
-              </div>
-
-              <div id="bloque-agenda-wa" class="agenda-alternativa">
-                <div>
-                  <h3>Coordina tu horario por WhatsApp</h3>
-                  <p>Escríbeme indicando tu disponibilidad de días y franja horaria. Te respondo con los espacios libres para confirmar tu cita.</p>
-                </div>
-                <a id="btn-agendar-wa" href="#" target="_blank" rel="noopener" class="btn btn-primario">
-                  Consultar disponibilidad por WhatsApp
+              <nav class="hub-lista" aria-label="Accesos principales">
+                <a href="consulta.html" class="hub-item hub-item-principal">
+                  <span class="hub-item-texto">
+                    <span class="hub-item-titulo">Agendar consulta y ver tarifas</span>
+                    <span class="hub-item-sub">Sesión individual ($100.000) · Paquete 3 sesiones ($255.000 · 15 % dto.) · Sábados</span>
+                  </span>
+                  <span class="hub-flecha" aria-hidden="true">→</span>
                 </a>
+
+                <a href="sobre-mi.html" class="hub-item">
+                  <span class="hub-item-texto">
+                    <span class="hub-item-titulo">Sobre mí y mi enfoque</span>
+                    <span class="hub-item-sub">Formación, experiencia clínica, enfoque contextual y para quién es este espacio</span>
+                  </span>
+                  <span class="hub-flecha" aria-hidden="true">→</span>
+                </a>
+
+                <a href="primera-consulta.html" class="hub-item">
+                  <span class="hub-item-texto">
+                    <span class="hub-item-titulo">¿Cómo es la primera consulta?</span>
+                    <span class="hub-item-sub">Qué pasa en los primeros 50 minutos y cómo prepararte (online o presencial)</span>
+                  </span>
+                  <span class="hub-flecha" aria-hidden="true">→</span>
+                </a>
+
+                <a href="https://wa.me/573002093912?text=Hola%20Juan%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20la%20consulta%20psicol%C3%B3gica." target="_blank" rel="noopener" class="hub-item">
+                  <span class="hub-item-texto">
+                    <span class="hub-item-titulo">Escribir por WhatsApp</span>
+                    <span class="hub-item-sub">Consultas puntuales sobre modalidad, horarios o proceso (+57 300 209 3912)</span>
+                  </span>
+                  <span class="hub-flecha" aria-hidden="true">→</span>
+                </a>
+
+                <a href="consulta.html#pago" class="hub-item">
+                  <span class="hub-item-texto">
+                    <span class="hub-item-titulo">Datos de pago (si ya tienes cita)</span>
+                    <span class="hub-item-sub">Transferencia directa sin comisiones · Bre-B (@jubogu1), QR y Nequi</span>
+                  </span>
+                  <span class="hub-flecha" aria-hidden="true">→</span>
+                </a>
+              </nav>
+
+              <div class="redes-fila" id="redes-fila">
+                <!-- Pega tu URL de Instagram en el script de abajo para mostrarlo automáticamente -->
+                <a id="enlace-instagram" href="#" target="_blank" rel="noopener" class="chip-red" style="display:none;">Instagram</a>
+                <a href="https://cal.com/juanboya" target="_blank" rel="noopener" class="chip-red">Calendario en Cal.com</a>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <!-- Pago -->
-        <section id="pago" data-sec="pago">
-          <div class="contenedor">
-            <div class="encabezado-seccion">
-              <div class="kicker">Paso 2 · Confirmación</div>
-              <h2>Realiza tu pago</h2>
-              <p class="subtitulo-seccion">Transferencia directa sin intermediarios ni recargos por comisión.</p>
-            </div>
-
-            <details id="desplegable-pago" class="desplegable-pago">
-              <summary>
-                <span class="desplegable-pago-titulo">
-                  <strong>¿Ya tienes tu horario reservado?</strong>
-                  <span>Se abre automáticamente al agendar arriba, o haz clic aquí si ya tienes cita y deseas transferir.</span>
-                </span>
-              </summary>
-              <div class="desplegable-pago-cuerpo">
-                <div id="aviso-reserva-ok" class="aviso-reserva-ok" role="status" aria-live="polite">
-                  <strong>Solicitud de horario registrada.</strong> Realiza ahora tu transferencia por Bre-B o Nequi y envía el comprobante por WhatsApp para confirmar tu cita.
-                </div>
-                <div class="grid-pago">
-                <div class="caja-nequi">
-                  <div class="nequi-encabezado">
-                    <h3 class="nequi-titulo">Medios de pago</h3>
-                    <span class="etiqueta-cero">0 % comisión</span>
-                  </div>
-
-                  <div class="dato-copiable">
-                    <div>
-                      <span class="dato-etiqueta">Llave Bre-B (desde cualquier banco o billetera)</span>
-                      <span class="dato-valor" id="texto-breb">@jubogu1</span>
-                    </div>
-                    <button type="button" class="btn-copiar" id="btn-copiar-breb" data-copiar="@jubogu1">Copiar llave</button>
-                  </div>
-
-                  <div class="dato-copiable">
-                    <div>
-                      <span class="dato-etiqueta">Nequi (alternativa directa)</span>
-                      <span class="dato-valor" id="texto-nequi">300 209 3912</span>
-                    </div>
-                    <button type="button" class="btn-copiar" data-copiar="3002093912">Copiar número</button>
-                  </div>
-
-                  <div class="dato-copiable">
-                    <div>
-                      <span class="dato-etiqueta">Valor a transferir (<span id="etiqueta-plan-pago">Sesión individual</span>)</span>
-                      <span class="dato-valor" id="texto-monto">$100.000 COP</span>
-                    </div>
-                    <button type="button" class="btn-copiar" id="btn-copiar-monto" data-copiar="100000">Copiar monto</button>
-                  </div>
-
-                  <div class="dato-copiable" style="margin-bottom:0;">
-                    <div>
-                      <span class="dato-etiqueta">Titular (en Bre-B aparece como JBG)</span>
-                      <span class="dato-valor" style="font-size:0.98rem;">Juan David Boya Guerra</span>
-                    </div>
-                  </div>
-
-                  <div class="bloque-qr">
-                    <div class="qr-marco">
-                      <img src="assets/qr-breb.png" alt="Código QR Bre-B · @jubogu1" loading="lazy">
-                    </div>
-                    <div class="qr-info">
-                      <p class="qr-titulo">Escanea el código QR</p>
-                      <p class="qr-texto">Desde la app de tu banco o billetera puedes escanear este código para pagar directo con Bre-B (<strong>@jubogu1</strong>).</p>
-                      <a href="assets/qr-breb.png" download="QR-BreB-Juan-Boya.png" class="btn-descargar-qr">Descargar QR</a>
-                    </div>
-                  </div>
-
-                  <div id="bloque-pasarela" class="caja-pasarela-extra">
-                    <p style="margin:0 0 10px; font-size:0.88rem; color:rgba(19,67,73,0.8);">
-                      ¿Prefieres pagar con tarjeta débito/crédito o PSE?
-                    </p>
-                    <a id="btn-pasarela" href="#" target="_blank" rel="noopener" class="btn btn-secundario" style="width:100%;">
-                      Pagar con tarjeta o PSE
-                    </a>
-                  </div>
-                </div>
-
-                <div class="caja-confirmar">
-                  <div>
-                    <h3>Envía tu comprobante</h3>
-                    <p>Una vez hecha la transferencia, envíame el comprobante por WhatsApp para dejar confirmado tu horario.</p>
-                  </div>
-
-                  <div class="resumen-seleccion">
-                    <div>Plan: <strong id="resumen-plan">Sesión individual ($100.000 COP)</strong></div>
-                    <div>Modalidad: <strong id="resumen-mod">Online (videollamada)</strong></div>
-                  </div>
-
-                  <a id="btn-comprobante-wa" href="#" target="_blank" rel="noopener" class="btn btn-ambar" style="width:100%;">
-                    Enviar comprobante por WhatsApp
-                  </a>
-                </div>
+              <div class="aviso-urgencias">
+                <strong>Atención de urgencias:</strong> esta consulta no atiende crisis ni emergencias inmediatas. En caso de riesgo agudo en Colombia, acude a urgencias o llama al <strong>123</strong> o a la línea nacional de salud mental <strong>192 (opción 4)</strong>.
               </div>
-              </div>
-            </details>
-          </div>
-        </section>
-
-        <!-- Preguntas frecuentes -->
-        <section id="preguntas" data-sec="preguntas" style="padding-bottom: 52px;">
-          <div class="contenedor">
-            <div class="encabezado-seccion">
-              <div class="kicker">Dudas habituales</div>
-              <h2>Preguntas frecuentes</h2>
-            </div>
-
-            <div class="faq-lista">
-              <details>
-                <summary>¿Cómo funciona la consulta online?</summary>
-                <p>Nos conectamos por videollamada privada (Google Meet) en el horario acordado. Solo necesitas conexión estable, audífonos si estás en un espacio compartido y un lugar donde puedas hablar con tranquilidad durante 50 minutos.</p>
-              </details>
-
-              <details>
-                <summary>¿Qué pasa si necesito reprogramar mi cita?</summary>
-                <p>Puedes reprogramar sin costo avisando por WhatsApp con al menos 24 horas de anticipación. Si se cancela con menos tiempo o no asistes sin aviso previo, la sesión se da por tomada.</p>
-              </details>
-
-              <details>
-                <summary>¿Cómo se usan las 3 sesiones del paquete?</summary>
-                <p>El paquete tiene una vigencia de 60 días calendario desde la fecha de pago. Puedes agendar las tres sesiones de manera semanal o quincenal según lo que acordemos en tu primera consulta.</p>
-              </details>
-
-              <details>
-                <summary>¿Atiendes urgencias o situaciones de crisis?</summary>
-                <p>No. La consulta particular no sustituye un servicio de urgencias. Si tú o alguien cercano está en riesgo inmediato, acude al servicio de urgencias más cercano o comunícate en Colombia con la línea <strong>123</strong> o la línea nacional de salud mental <strong>192 (opción 4)</strong>.</p>
-              </details>
             </div>
           </div>
         </section>
@@ -1718,7 +187,7 @@
                 Psicólogo clínico · Mgtr. en Psicología Clínica y de la Salud · T.P. 186609 · Docente universitario · Valledupar, Colombia
               </p>
               <div class="pie-avisos">
-                <p><strong>Aviso informativo:</strong> el contenido de esta página tiene fines informativos y educativos; no reemplaza una evaluación ni un tratamiento psicológico (Ley 1090 de 2006).</p>
+                <p><strong>Aviso informativo:</strong> el contenido de este sitio tiene fines informativos y educativos; no reemplaza una evaluación ni un tratamiento psicológico (Ley 1090 de 2006).</p>
                 <p><strong>Privacidad:</strong> los datos que compartas al agendar o escribir por WhatsApp se usan exclusivamente para coordinar y prestar el servicio de consulta (Ley 1581 de 2012).</p>
               </div>
             </div>
@@ -1727,319 +196,40 @@
       </footer>
     </div>
 
-    <!-- ================================================================
-         FRANJA LATERAL DERECHA (~28 %, FIJA): ACUARELA A SANGRE + ÍNDICE + RESUMEN
-         ================================================================ -->
-    <aside class="franja-derecha" aria-label="Navegación y resumen de reserva">
+    <aside class="franja-derecha" aria-label="Navegación rápida">
       <div class="franja-superior">
         <div class="franja-marca">
           <img src="assets/logo-crema.png" alt="Monograma Jb">
           <span class="franja-etiqueta">Consulta particular</span>
         </div>
 
-        <nav class="franja-nav" aria-label="Secciones de la página">
-          <a href="#inicio" class="activo" data-link="inicio">Inicio</a>
-          <a href="#consulta" data-link="consulta">Cómo funciona</a>
-          <a href="#tarifas" data-link="tarifas">Tarifas</a>
-          <a href="#agendar" data-link="agendar">Agendar</a>
-          <a href="#pago" data-link="pago">Pago</a>
-          <a href="#preguntas" data-link="preguntas">Preguntas</a>
+        <nav class="franja-nav" aria-label="Páginas del sitio">
+          <a href="index.html" class="activo">Inicio</a>
+          <a href="consulta.html">Consulta y pago</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="primera-consulta.html">1.ª consulta</a>
+          <a href="consulta.html#pago">Datos de pago</a>
         </nav>
       </div>
 
-      <!-- Zona media libre para dejar respirar el paisaje en acuarela (luz ámbar, colinas y sendero) -->
-
       <div class="franja-ficha">
-        <p class="franja-ficha-titulo">Tu selección actual</p>
-        <div class="franja-ficha-datos">
-          <div class="ficha-fila">
-            <span class="ficha-clave">Opción</span>
-            <span class="ficha-valor" id="franja-plan">Sesión individual</span>
-          </div>
-          <div class="ficha-fila">
-            <span class="ficha-clave">Valor</span>
-            <span class="ficha-valor ficha-valor-ambar" id="franja-monto">$100.000 COP</span>
-          </div>
-          <div class="ficha-fila">
-            <span class="ficha-clave">Modalidad</span>
-            <span class="ficha-valor" id="franja-mod">Online</span>
-          </div>
-          <div class="ficha-fila">
-            <span class="ficha-clave">Duración</span>
-            <span class="ficha-valor">50 min</span>
-          </div>
-        </div>
-        <a href="#agendar" class="franja-btn">Agendar horario</a>
-        <p class="franja-nota">Bre-B y transferencia directa · Reprogramación 24 h</p>
+        <p class="franja-ficha-titulo">Consulta particular · Adultos</p>
+        <p class="franja-ficha-texto">
+          Sesiones de <strong>50 min</strong> los sábados, online (Google Meet) o presencial en Valledupar. Pago directo sin comisiones por Bre-B y Nequi.
+        </p>
+        <a href="consulta.html#agendar" class="franja-btn">Ver disponibilidad</a>
+        <p class="franja-nota">Desde $100.000 COP · Paquete 3 sesiones $255.000</p>
       </div>
     </aside>
-
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN CENTRAL — Edita aquí tus enlaces sin tocar el resto del código
-    // =========================================================================
-    const CONFIG = {
-      whatsappNumero: "573002093912",
-      brebLlave: "@jubogu1",
-      nequiNumero: "3002093912",
-      nequiVisible: "300 209 3912",
-
-      // Pega aquí tu enlace de Instagram cuando esté listo (ej. "https://instagram.com/juanboya.psicologo")
-      instagramUrl: "",
-
-      // Enlaces de Cal.com conectados (Online y Presencial · Valledupar)
-      calUrlOnline: "https://cal.com/juanboya/consulta-online",
-      calUrlPresencial: "https://cal.com/juanboya/consulta-presencial",
-
-      // Opcional a futuro: si activas Wompi o Bold, pega aquí los dos enlaces de cobro
-      pasarela: {
-        individual: "",
-        paquete3: ""
-      }
-    };
-
-    const PLANES = {
-      individual: {
-        nombre: "Sesión individual",
-        nombreCorto: "Sesión individual",
-        precioTexto: "$100.000 COP",
-        precioNumero: "100000",
-        resumen: "Sesión individual ($100.000 COP)"
-      },
-      paquete3: {
-        nombre: "Paquete de 3 sesiones (15 % dto.)",
-        nombreCorto: "Paquete 3 sesiones",
-        precioTexto: "$255.000 COP",
-        precioNumero: "255000",
-        resumen: "Paquete de 3 sesiones ($255.000 COP)"
-      }
-    };
-
-    let estado = {
-      plan: "individual",
-      modalidad: "Online (videollamada)"
-    };
-
-    function urlWhatsApp(mensaje) {
-      return `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+    const INSTAGRAM_URL = ""; // Ej.: "https://instagram.com/juanboya.psicologo"
+    if (INSTAGRAM_URL) {
+      const el = document.getElementById("enlace-instagram");
+      el.href = INSTAGRAM_URL;
+      el.style.display = "inline-flex";
     }
-
-    function actualizarInterfaz() {
-      const planInfo = PLANES[estado.plan];
-      const modCorta = estado.modalidad.startsWith("Online") ? "Online" : "Presencial · Valledupar";
-
-      document.querySelectorAll(".tarjeta-plan").forEach((el) => {
-        el.classList.toggle("seleccionada", el.dataset.plan === estado.plan);
-      });
-
-      document.querySelectorAll(".js-seg-plan").forEach((btn) => {
-        btn.classList.toggle("activo", btn.dataset.plan === estado.plan);
-      });
-
-      document.querySelectorAll(".js-seg-mod").forEach((btn) => {
-        btn.classList.toggle("activo", btn.dataset.mod === estado.modalidad);
-      });
-
-      // Sección pago
-      document.getElementById("texto-breb").textContent = CONFIG.brebLlave;
-      document.getElementById("btn-copiar-breb").dataset.copiar = CONFIG.brebLlave;
-      document.getElementById("texto-nequi").textContent = CONFIG.nequiVisible;
-      document.getElementById("etiqueta-plan-pago").textContent = planInfo.nombre;
-      document.getElementById("texto-monto").textContent = planInfo.precioTexto;
-      document.getElementById("btn-copiar-monto").dataset.copiar = planInfo.precioNumero;
-      document.getElementById("resumen-plan").textContent = planInfo.resumen;
-      document.getElementById("resumen-mod").textContent = estado.modalidad;
-
-      // Franja lateral derecha
-      document.getElementById("franja-plan").textContent = planInfo.nombreCorto;
-      document.getElementById("franja-monto").textContent = planInfo.precioTexto;
-      document.getElementById("franja-mod").textContent = modCorta;
-
-      // Enlaces WhatsApp
-      document.getElementById("enlace-whatsapp-hero").href = urlWhatsApp(
-        "Hola Juan, me gustaría recibir información para agendar una consulta psicológica."
-      );
-
-      document.getElementById("btn-agendar-wa").href = urlWhatsApp(
-        `Hola Juan, quisiera consultar disponibilidad para ${planInfo.resumen} en modalidad ${estado.modalidad}.`
-      );
-
-      document.getElementById("btn-comprobante-wa").href = urlWhatsApp(
-        `Hola Juan, realicé el pago para ${planInfo.resumen} en modalidad ${estado.modalidad}. Adjunto mi comprobante para confirmar el horario.`
-      );
-
-      // Agenda Cal.com sincronizada con la modalidad elegida
-      const calActual = estado.modalidad.startsWith("Online")
-        ? (CONFIG.calUrlOnline || CONFIG.calUrlPresencial)
-        : (CONFIG.calUrlPresencial || CONFIG.calUrlOnline);
-      const bloqueCal = document.getElementById("bloque-cal");
-      const bloqueWa = document.getElementById("bloque-agenda-wa");
-      const iframeCal = document.getElementById("iframe-cal");
-      if (calActual) {
-        const sep = calActual.includes("?") ? "&" : "?";
-        const embedUrl = `${calActual}${sep}embed=true&theme=light&primaryColor=1F6F78`;
-        if (iframeCal.dataset.srcActual !== embedUrl) {
-          iframeCal.src = embedUrl;
-          iframeCal.dataset.srcActual = embedUrl;
-        }
-        bloqueCal.style.display = "block";
-        bloqueWa.style.display = "none";
-      } else {
-        bloqueCal.style.display = "none";
-        bloqueWa.style.display = "flex";
-      }
-
-      // Pasarela opcional futura
-      const linkPasarela = CONFIG.pasarela[estado.plan];
-      const bloquePasarela = document.getElementById("bloque-pasarela");
-      if (linkPasarela) {
-        bloquePasarela.classList.add("visible");
-        document.getElementById("btn-pasarela").href = linkPasarela;
-      } else {
-        bloquePasarela.classList.remove("visible");
-      }
-    }
-
-    if (CONFIG.instagramUrl) {
-      const ig = document.getElementById("enlace-instagram");
-      ig.href = CONFIG.instagramUrl;
-      ig.style.display = "inline-flex";
-    }
-
-    document.querySelectorAll(".js-elegir-plan").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        estado.plan = btn.dataset.plan;
-        actualizarInterfaz();
-        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    document.querySelectorAll(".js-seg-plan").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        estado.plan = btn.dataset.plan;
-        actualizarInterfaz();
-      });
-    });
-
-    document.querySelectorAll(".js-seg-mod").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        estado.modalidad = btn.dataset.mod;
-        actualizarInterfaz();
-      });
-    });
-
-    // Botones de copiar al portapapeles
-    document.querySelectorAll(".btn-copiar").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const valor = btn.dataset.copiar;
-        const textoOriginal = btn.textContent;
-        try {
-          await navigator.clipboard.writeText(valor);
-        } catch {
-          const area = document.createElement("textarea");
-          area.value = valor;
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand("copy");
-          document.body.removeChild(area);
-        }
-        btn.textContent = "Copiado";
-        btn.classList.add("copiado");
-        setTimeout(() => {
-          btn.textContent = textoOriginal;
-          btn.classList.remove("copiado");
-        }, 1800);
-      });
-    });
-
-    // Resaltar sección activa en el índice de la franja derecha
-    const secciones = document.querySelectorAll("[data-sec]");
-    const enlacesFranja = document.querySelectorAll(".franja-nav a");
-    if ("IntersectionObserver" in window && secciones.length) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.dataset.sec;
-              enlacesFranja.forEach((a) => {
-                a.classList.toggle("activo", a.dataset.link === id);
-              });
-            }
-          });
-        },
-        { rootMargin: "-28% 0px -58% 0px", threshold: 0.01 }
-      );
-      secciones.forEach((s) => obs.observe(s));
-    }
-
-    // Abrir automáticamente el bloque de pago cuando se llega desde un enlace #pago o tras agendar en Cal.com
-    function abrirSeccionPago(mostrarAvisoReserva) {
-      const desplegable = document.getElementById("desplegable-pago");
-      if (desplegable) desplegable.open = true;
-
-      if (mostrarAvisoReserva) {
-        const aviso = document.getElementById("aviso-reserva-ok");
-        if (aviso) aviso.classList.add("visible");
-
-        // Recargar el calendario para que no quede en blanco y vuelva a mostrar los horarios libres
-        const iframeCal = document.getElementById("iframe-cal");
-        if (iframeCal && iframeCal.dataset.srcActual) {
-          const base = iframeCal.dataset.srcActual;
-          const sep = base.includes("?") ? "&" : "?";
-          setTimeout(() => {
-            iframeCal.src = `${base}${sep}_t=${Date.now()}`;
-          }, 600);
-        }
-      }
-
-      // Esperar a que el navegador recalcule la altura tras desplegar <details> y quitar el foco del iframe
-      setTimeout(() => {
-        const secPago = document.getElementById("pago");
-        if (!secPago) return;
-        const y = secPago.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }, 180);
-    }
-
-    const btnVolverCal = document.getElementById("btn-volver-cal");
-    if (btnVolverCal) {
-      btnVolverCal.addEventListener("click", () => {
-        const bloqueOk = document.getElementById("bloque-agenda-ok");
-        const bloqueCal = document.getElementById("bloque-cal");
-        const iframeCal = document.getElementById("iframe-cal");
-        if (bloqueOk) bloqueOk.classList.remove("visible");
-        if (bloqueCal) bloqueCal.style.display = "block";
-        if (iframeCal && iframeCal.dataset.srcActual) {
-          iframeCal.src = iframeCal.dataset.srcActual;
-        }
-      });
-    }
-
-    document.querySelectorAll('a[href="#pago"]').forEach((enlace) => {
-      enlace.addEventListener("click", () => {
-        const desplegable = document.getElementById("desplegable-pago");
-        if (desplegable) desplegable.open = true;
-      });
-    });
-
-    if (window.location.hash === "#pago") {
-      const desplegable = document.getElementById("desplegable-pago");
-      if (desplegable) desplegable.open = true;
-    }
-
-    // Redirección automática gratuita al bloque #pago cuando el consultante completa la reserva en el embed de Cal.com
-    window.addEventListener("message", (event) => {
-      if (!event.origin || !event.origin.includes("cal.com")) return;
-      const datos = event.data;
-      const tipo = typeof datos === "string" ? datos : (datos && (datos.type || datos.action || datos.event));
-      if (tipo && String(tipo).toLowerCase().includes("bookingsuccessful")) {
-        abrirSeccionPago(true);
-      }
-    });
-
-    actualizarInterfaz();
   </script>
 </body>
 </html>
