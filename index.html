@@ -826,6 +826,36 @@
       display: block;
     }
 
+    .agenda-confirmada {
+      display: none;
+      background: var(--agua);
+      border: 1.5px solid var(--principal);
+      border-radius: var(--radio);
+      padding: 26px 28px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .agenda-confirmada.visible {
+      display: flex;
+    }
+
+    .agenda-confirmada h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--tinta);
+    }
+
+    .agenda-confirmada p {
+      margin: 0;
+      font-size: 0.94rem;
+      max-width: 54ch;
+      color: rgba(19, 67, 73, 0.88);
+    }
+
     .agenda-alternativa {
       background: var(--agua);
       border-radius: var(--radio);
@@ -1521,6 +1551,17 @@
                 <iframe id="iframe-cal" title="Agenda de citas · Juan Boya" loading="lazy"></iframe>
               </div>
 
+              <div id="bloque-agenda-ok" class="agenda-confirmada" role="status" aria-live="polite">
+                <div>
+                  <h3>Solicitud de horario enviada</h3>
+                  <p>Tu horario quedó apartado mientras confirmamos el pago. Continúa abajo en el <strong>Paso 2</strong> para transferir y enviar tu comprobante por WhatsApp.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <a href="#pago" class="btn btn-primario">Ir a datos de pago</a>
+                  <button type="button" id="btn-volver-cal" class="btn btn-secundario">Ver calendario de nuevo</button>
+                </div>
+              </div>
+
               <div id="bloque-agenda-wa" class="agenda-alternativa">
                 <div>
                   <h3>Coordina tu horario por WhatsApp</h3>
@@ -1937,12 +1978,41 @@
     function abrirSeccionPago(mostrarAvisoReserva) {
       const desplegable = document.getElementById("desplegable-pago");
       if (desplegable) desplegable.open = true;
+
       if (mostrarAvisoReserva) {
         const aviso = document.getElementById("aviso-reserva-ok");
         if (aviso) aviso.classList.add("visible");
+
+        // Reemplazar el iframe en blanco de Cal.com por una confirmación limpia
+        const bloqueCal = document.getElementById("bloque-cal");
+        const bloqueOk = document.getElementById("bloque-agenda-ok");
+        if (bloqueCal && bloqueOk) {
+          bloqueCal.style.display = "none";
+          bloqueOk.classList.add("visible");
+        }
       }
-      const secPago = document.getElementById("pago");
-      if (secPago) secPago.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      // Esperar a que el navegador recalcule la altura tras desplegar <details> y quitar el foco del iframe
+      setTimeout(() => {
+        const secPago = document.getElementById("pago");
+        if (!secPago) return;
+        const y = secPago.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }, 160);
+    }
+
+    const btnVolverCal = document.getElementById("btn-volver-cal");
+    if (btnVolverCal) {
+      btnVolverCal.addEventListener("click", () => {
+        const bloqueOk = document.getElementById("bloque-agenda-ok");
+        const bloqueCal = document.getElementById("bloque-cal");
+        const iframeCal = document.getElementById("iframe-cal");
+        if (bloqueOk) bloqueOk.classList.remove("visible");
+        if (bloqueCal) bloqueCal.style.display = "block";
+        if (iframeCal && iframeCal.dataset.srcActual) {
+          iframeCal.src = iframeCal.dataset.srcActual;
+        }
+      });
     }
 
     document.querySelectorAll('a[href="#pago"]').forEach((enlace) => {
