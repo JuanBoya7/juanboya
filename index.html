@@ -1983,12 +1983,14 @@
         const aviso = document.getElementById("aviso-reserva-ok");
         if (aviso) aviso.classList.add("visible");
 
-        // Reemplazar el iframe en blanco de Cal.com por una confirmación limpia
-        const bloqueCal = document.getElementById("bloque-cal");
-        const bloqueOk = document.getElementById("bloque-agenda-ok");
-        if (bloqueCal && bloqueOk) {
-          bloqueCal.style.display = "none";
-          bloqueOk.classList.add("visible");
+        // Recargar el calendario para que no quede en blanco y vuelva a mostrar los horarios libres
+        const iframeCal = document.getElementById("iframe-cal");
+        if (iframeCal && iframeCal.dataset.srcActual) {
+          const base = iframeCal.dataset.srcActual;
+          const sep = base.includes("?") ? "&" : "?";
+          setTimeout(() => {
+            iframeCal.src = `${base}${sep}_t=${Date.now()}`;
+          }, 600);
         }
       }
 
@@ -1998,7 +2000,7 @@
         if (!secPago) return;
         const y = secPago.getBoundingClientRect().top + window.scrollY - 80;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }, 160);
+      }, 180);
     }
 
     const btnVolverCal = document.getElementById("btn-volver-cal");
