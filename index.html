@@ -31,25 +31,26 @@
       flex-shrink: 0;
     }
 
+    .hub-etiqueta-top {
+      white-space: nowrap;
+      font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
     .hub-credenciales {
       display: flex;
       flex-direction: column;
       gap: 3px;
       font-size: 0.88rem;
       color: rgba(19, 67, 73, 0.84);
-      margin-top: 6px;
+      margin-top: 0;
     }
 
     .hub-titulo-una-linea {
       white-space: nowrap;
       font-size: clamp(0.70rem, 3.1vw, 0.88rem);
       line-height: 1.3;
-    }
-
-    .hub-perfil .etiqueta-superior {
-      white-space: nowrap;
-      font-size: clamp(0.64rem, 2.65vw, 0.8rem);
-      letter-spacing: 0.04em;
     }
 
     @media (max-width: 520px) {
@@ -125,18 +126,16 @@
         <section class="hub-cabecera">
           <div class="contenedor">
             <div class="tarjeta" style="padding: clamp(26px, 4vw, 42px);">
+              <div class="etiqueta-superior hub-etiqueta-top">
+                <span class="punto-ambar" aria-hidden="true"></span>
+                Presencial en Valledupar y online
+              </div>
               <div class="hub-perfil">
                 <img src="assets/favicon.png" alt="Logo Jb" class="hub-avatar">
-                <div>
-                  <div class="etiqueta-superior" style="margin-bottom:4px;">
-                    <span class="punto-ambar" aria-hidden="true"></span>
-                    Presencial en Valledupar y online
-                  </div>
-                  <div class="hub-credenciales">
-                    <span><strong>Juan Boya</strong> · Psicólogo clínico</span>
-                    <span class="hub-titulo-una-linea">Mgtr. en Psicología Clínica y de la Salud</span>
-                    <span>Docente universitario · T.P. 186609</span>
-                  </div>
+                <div class="hub-credenciales">
+                  <span><strong>Juan Boya</strong> · Psicólogo clínico</span>
+                  <span class="hub-titulo-una-linea">Mgtr. en Psicología Clínica y de la Salud</span>
+                  <span>Docente universitario · T.P. 186609</span>
                 </div>
               </div>
 
