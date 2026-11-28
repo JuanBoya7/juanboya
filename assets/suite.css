@@ -431,22 +431,28 @@ h3 {
   font-weight: 700;
 }
 
-/* Botones de Hub (reemplazo editorial de Linktree) */
+/* Botones de Hub con jerarquía editorial 1 -> 2 -> 2 */
 .hub-lista {
   display: grid;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 24px;
+}
+
+.hub-fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .hub-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 18px 22px;
-  border-radius: 16px;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 14px;
   background: var(--crema-tarjeta);
-  border: 1.5px solid var(--borde);
+  border: 1px solid var(--borde);
   color: var(--tinta);
   transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -454,11 +460,12 @@ h3 {
 .hub-item:hover {
   transform: translateY(-1px);
   border-color: var(--principal);
-  box-shadow: 0 10px 24px rgba(19, 67, 73, 0.08);
+  box-shadow: 0 8px 20px rgba(19, 67, 73, 0.07);
   background: #fffdf9;
 }
 
 .hub-item-principal {
+  padding: 18px 22px;
   background: var(--principal);
   border-color: var(--principal);
   color: var(--crema);
@@ -470,29 +477,70 @@ h3 {
   color: var(--crema);
 }
 
+.hub-item-util {
+  padding: 12px 16px;
+  background: var(--crema);
+  border-radius: 12px;
+}
+
+.hub-item-util:hover {
+  background: var(--agua);
+}
+
 .hub-item-texto {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .hub-item-titulo {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.12rem;
+  font-size: 1.04rem;
   font-weight: 600;
   line-height: 1.25;
 }
 
+.hub-item-principal .hub-item-titulo {
+  font-size: 1.14rem;
+}
+
+.hub-item-util .hub-item-titulo {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .hub-item-sub {
-  font-size: 0.88rem;
-  opacity: 0.82;
+  font-size: 0.83rem;
+  opacity: 0.8;
+  line-height: 1.38;
+}
+
+.hub-item-util .hub-item-sub {
+  font-size: 0.78rem;
 }
 
 .hub-flecha {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  opacity: 0.75;
+  opacity: 0.7;
   flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .hub-fila-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hub-item {
+    padding: 13px 16px;
+  }
+
+  .hub-item-principal {
+    padding: 16px 18px;
+  }
 }
 
 /* Pie de página */
