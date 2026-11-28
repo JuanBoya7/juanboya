@@ -1145,6 +1145,71 @@
       flex-shrink: 0;
       width: 152px;
       height: 152px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .qr-marco:hover {
+      transform: scale(1.02);
+      border-color: var(--principal);
+    }
+
+    /* Visor ampliado del QR en la misma página */
+    .modal-qr {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(19, 67, 73, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .modal-qr.abierto {
+      display: flex;
+    }
+
+    .modal-qr-tarjeta {
+      background: var(--crema-tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-qr-imagen {
+      background: #ffffff;
+      border: 1px solid rgba(19, 67, 73, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+      width: min(300px, 78vw);
+      height: min(300px, 78vw);
+    }
+
+    .modal-qr-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .modal-qr-datos {
+      font-size: 0.92rem;
+      color: var(--tinta);
+      line-height: 1.45;
+    }
+
+    .modal-qr-datos strong {
+      color: var(--principal);
     }
 
     .qr-marco img {
@@ -1777,6 +1842,20 @@
 
   </div>
 
+  <!-- Visor ampliado de QR en la misma página -->
+  <div id="modal-qr" class="modal-qr" role="dialog" aria-modal="true" aria-label="Código QR Bre-B ampliado">
+    <div class="modal-qr-tarjeta">
+      <div class="modal-qr-imagen">
+        <img src="assets/qr-breb.png" alt="Código QR Bre-B ampliado · @jubogu1">
+      </div>
+      <div class="modal-qr-datos">
+        <div>Llave Bre-B: <strong>@jubogu1</strong> · Titular: <strong>JBG</strong></div>
+        <div style="font-size:0.82rem; color:rgba(19,67,73,0.72); margin-top:4px;">Puedes escanearlo o tomar pantallazo para subirlo desde tu banco.</div>
+      </div>
+      <button type="button" id="btn-cerrar-qr" class="btn btn-primario" style="padding:10px 26px; font-size:0.9rem;">Cerrar</button>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // CONFIGURACIÓN CENTRAL — Edita aquí tus enlaces sin tocar el resto del código
@@ -1912,7 +1991,25 @@
     document.querySelectorAll(".js-elegir-plan").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.plan = btn.dataset.plan;
-        actualizarInterfaz();
+        // Visor ampliado del código QR
+    const modalQr = document.getElementById("modal-qr");
+    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
+    if (modalQr) {
+      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
+        el.addEventListener("click", () => modalQr.classList.add("abierto"));
+      });
+      if (btnCerrarQr) {
+        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
+      }
+      modalQr.addEventListener("click", (e) => {
+        if (e.target === modalQr) modalQr.classList.remove("abierto");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modalQr.classList.remove("abierto");
+      });
+    }
+
+    actualizarInterfaz();
         document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -1920,14 +2017,50 @@
     document.querySelectorAll(".js-seg-plan").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.plan = btn.dataset.plan;
-        actualizarInterfaz();
+        // Visor ampliado del código QR
+    const modalQr = document.getElementById("modal-qr");
+    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
+    if (modalQr) {
+      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
+        el.addEventListener("click", () => modalQr.classList.add("abierto"));
+      });
+      if (btnCerrarQr) {
+        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
+      }
+      modalQr.addEventListener("click", (e) => {
+        if (e.target === modalQr) modalQr.classList.remove("abierto");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modalQr.classList.remove("abierto");
+      });
+    }
+
+    actualizarInterfaz();
       });
     });
 
     document.querySelectorAll(".js-seg-mod").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.modalidad = btn.dataset.mod;
-        actualizarInterfaz();
+        // Visor ampliado del código QR
+    const modalQr = document.getElementById("modal-qr");
+    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
+    if (modalQr) {
+      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
+        el.addEventListener("click", () => modalQr.classList.add("abierto"));
+      });
+      if (btnCerrarQr) {
+        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
+      }
+      modalQr.addEventListener("click", (e) => {
+        if (e.target === modalQr) modalQr.classList.remove("abierto");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modalQr.classList.remove("abierto");
+      });
+    }
+
+    actualizarInterfaz();
       });
     });
 
@@ -2039,6 +2172,24 @@
         abrirSeccionPago(true);
       }
     });
+
+    // Visor ampliado del código QR
+    const modalQr = document.getElementById("modal-qr");
+    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
+    if (modalQr) {
+      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
+        el.addEventListener("click", () => modalQr.classList.add("abierto"));
+      });
+      if (btnCerrarQr) {
+        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
+      }
+      modalQr.addEventListener("click", (e) => {
+        if (e.target === modalQr) modalQr.classList.remove("abierto");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modalQr.classList.remove("abierto");
+      });
+    }
 
     actualizarInterfaz();
   </script>
