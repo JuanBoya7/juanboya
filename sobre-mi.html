@@ -44,6 +44,79 @@
       color: rgba(19, 67, 73, 0.78);
     }
 
+    /* Línea de tiempo clínica esquemática */
+    .linea-tiempo {
+      position: relative;
+      padding-left: 26px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .linea-tiempo::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--principal) 0%, rgba(31, 111, 120, 0.2) 100%);
+    }
+
+    .hito {
+      position: relative;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .hito:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .hito::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--crema-tarjeta);
+      border: 2.5px solid var(--ambar);
+      box-shadow: 0 0 0 3px var(--crema-tarjeta);
+    }
+
+    .hito-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .docencia-card {
+      background: var(--crema-tarjeta);
+      border: 1px solid var(--borde);
+      border-top: 3px solid var(--principal);
+      border-radius: var(--radio);
+      padding: 24px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .docencia-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ambar-oscuro);
+      background: rgba(184, 114, 42, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
     .trayectoria-item {
       padding: 15px 0;
       border-bottom: 1px solid var(--borde);
@@ -212,69 +285,88 @@
             <div class="kicker">Experiencia verificable</div>
             <h2>Trayectoria clínica y docente</h2>
             <p class="lead">
-              Mi trabajo particular se apoya en años de consulta directa con población adulta en entornos reales de salud y en la actualización constante que exige enseñar psicología clínica en la universidad.
+              Mi consulta particular se apoya en más de siete años de atención psicológica directa en instituciones de salud y en la docencia clínica universitaria en Valledupar.
             </p>
 
-            <div class="tarjeta" style="margin-bottom: 18px;">
-              <h3 style="margin-bottom: 16px;">Práctica clínica e instituciones de salud</h3>
+            <div class="tarjeta" style="margin-bottom: 20px;">
+              <h3 style="margin-bottom: 20px;">Práctica clínica en instituciones de salud</h3>
 
-              <div class="trayectoria-item">
-                <div>
-                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
-                  <div class="trayectoria-inst">CAFAM — Famisanar EPS</div>
-                  <div class="trayectoria-desc">Siete años de atención psicológica individual, grupal y familiar en el sistema de salud, abordando ansiedad, depresión, duelo, adaptación y dificultades emocionales en adultos.</div>
+              <div class="linea-tiempo">
+                <div class="hito">
+                  <div class="hito-cabecera">
+                    <div>
+                      <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                      <div class="trayectoria-inst">CAFAM — Famisanar EPS</div>
+                    </div>
+                    <span class="trayectoria-anio">2019 – 2026</span>
+                  </div>
+                  <div class="trayectoria-desc">Siete años continuos de atención psicológica individual, grupal y familiar en el sistema de salud, abordando ansiedad, depresión, duelo, trastornos de adaptación y dificultades emocionales en adultos.</div>
                 </div>
-                <span class="trayectoria-anio">2019 – 2026</span>
-              </div>
 
-              <div class="trayectoria-item">
-                <div>
-                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
-                  <div class="trayectoria-inst">Unidad Renal RTS — Baxter (Sucursal Valledupar)</div>
-                  <div class="trayectoria-desc">Acompañamiento psicológico clínico en contexto de salud y enfermedad crónica, adherencia terapéutica y ajuste emocional.</div>
+                <div class="hito">
+                  <div class="hito-cabecera">
+                    <div>
+                      <div class="trayectoria-cargo">Certificador de Discapacidad (Evaluación clínica)</div>
+                      <div class="trayectoria-inst">CENHAIC Ltda. y Dipresalud IPS</div>
+                    </div>
+                    <span class="trayectoria-anio">2023</span>
+                  </div>
+                  <div class="trayectoria-desc">Evaluación clínica en equipos multidisciplinarios de salud bajo lineamientos técnicos oficiales de certificación de discapacidad.</div>
                 </div>
-                <span class="trayectoria-anio">2021 – 2022</span>
-              </div>
 
-              <div class="trayectoria-item">
-                <div>
-                  <div class="trayectoria-cargo">Certificador de Discapacidad (Evaluación clínica)</div>
-                  <div class="trayectoria-inst">CENHAIC Ltda. y Dipresalud IPS</div>
-                  <div class="trayectoria-desc">Evaluación clínica en equipos multidisciplinarios de salud bajo lineamientos técnicos de certificación de discapacidad.</div>
+                <div class="hito">
+                  <div class="hito-cabecera">
+                    <div>
+                      <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                      <div class="trayectoria-inst">Unidad Renal RTS — Baxter (Sucursal Valledupar)</div>
+                    </div>
+                    <span class="trayectoria-anio">2021 – 2022</span>
+                  </div>
+                  <div class="trayectoria-desc">Psicología clínica y de la salud en contexto de enfermedad crónica: acompañamiento emocional, afrontamiento y adherencia terapéutica.</div>
                 </div>
-                <span class="trayectoria-anio">2023</span>
-              </div>
 
-              <div class="trayectoria-item">
-                <div>
-                  <div class="trayectoria-cargo">Psicólogo Clínico</div>
-                  <div class="trayectoria-inst">INARI — Centro de Neurociencias Aplicadas a la Rehabilitación Integral</div>
-                  <div class="trayectoria-desc">Evaluación y acompañamiento clínico en contexto de rehabilitación integral.</div>
+                <div class="hito">
+                  <div class="hito-cabecera">
+                    <div>
+                      <div class="trayectoria-cargo">Psicólogo Clínico</div>
+                      <div class="trayectoria-inst">INARI — Centro de Neurociencias Aplicadas a la Rehabilitación Integral</div>
+                    </div>
+                    <span class="trayectoria-anio">2019</span>
+                  </div>
+                  <div class="trayectoria-desc">Evaluación y acompañamiento psicológico clínico en procesos de rehabilitación integral.</div>
                 </div>
-                <span class="trayectoria-anio">2019</span>
               </div>
             </div>
 
-            <div class="tarjeta">
-              <h3 style="margin-bottom: 16px;">Docencia universitaria en psicología clínica</h3>
+            <div class="kicker" style="margin-top: 26px;">Formación de futuros psicólogos</div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 14px;">Docencia universitaria en psicología clínica</h3>
 
-              <div class="trayectoria-item">
+            <div class="grid-2">
+              <article class="docencia-card">
+                <span class="docencia-badge">2023 – Actual</span>
                 <div>
-                  <div class="trayectoria-cargo">Docente Universitario</div>
-                  <div class="trayectoria-inst">Fundación Universitaria del Área Andina (Valledupar)</div>
-                  <div class="trayectoria-desc">Docencia en seminario clínico, enfoques conductuales y cognitivos, acompañamiento de prácticas profesionales clínicas y atención en ruta clínica.</div>
+                  <div class="trayectoria-cargo">Fundación Universitaria del Área Andina</div>
+                  <div class="trayectoria-inst">Docente Universitario · Valledupar</div>
                 </div>
-                <span class="trayectoria-anio">2023 – Actual</span>
-              </div>
+                <ul class="lista-limpia" style="font-size:0.9rem; margin-top:4px;">
+                  <li>Docencia en <strong>Seminario Profesional de Psicología Clínica</strong>.</li>
+                  <li>Docencia en <strong>Teorías y Métodos: Conductismo y Enfoque Cognitivo</strong>.</li>
+                  <li>Asesoría de prácticas profesionales clínicas y atención en ruta clínica.</li>
+                </ul>
+              </article>
 
-              <div class="trayectoria-item">
+              <article class="docencia-card">
+                <span class="docencia-badge">2022–2023 · 2025–Actual</span>
                 <div>
-                  <div class="trayectoria-cargo">Docente Universitario</div>
-                  <div class="trayectoria-inst">Universidad de Santander — UDES (Valledupar)</div>
-                  <div class="trayectoria-desc">Supervisión de práctica clínica, dirección de trabajos de grado y gestión académica de laboratorios de psicología.</div>
+                  <div class="trayectoria-cargo">Universidad de Santander (UDES)</div>
+                  <div class="trayectoria-inst">Docente Universitario · Valledupar</div>
                 </div>
-                <span class="trayectoria-anio">2022–2023 · 2025–Actual</span>
-              </div>
+                <ul class="lista-limpia" style="font-size:0.9rem; margin-top:4px;">
+                  <li>Docencia en la asignatura <strong>Práctica II (Práctica Clínica)</strong>.</li>
+                  <li>Supervisión y asesoría de estudiantes en evaluación, formulación e intervención clínica.</li>
+                  <li>Acompañamiento de proyectos de práctica clínica universitaria.</li>
+                </ul>
+              </article>
             </div>
           </div>
         </section>
