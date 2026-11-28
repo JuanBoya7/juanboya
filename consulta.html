@@ -444,14 +444,15 @@
     /* Accesos secundarios como enlaces sobrios (sin competir con los botones) */
     .hub-rapido {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 8px 14px;
+      gap: clamp(6px, 2vw, 14px);
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--borde);
-      font-size: 0.87rem;
+      font-size: clamp(0.74rem, 3.15vw, 0.87rem);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .chip-enlace {
