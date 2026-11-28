@@ -1562,11 +1562,11 @@
             <div class="grid-tarifas">
               <article class="tarjeta-plan seleccionada" id="plan-individual" data-plan="individual">
                 <div>
-                  <span class="insignia">Pago por sesión</span>
+                  <span class="insignia">Tarifa estándar</span>
                   <h3>Sesión individual</h3>
                   <p class="plan-desc">Ideal para iniciar tu primera consulta de evaluación o continuar sesión a sesión.</p>
                   <div class="precio-bloque">
-                    <span class="precio-actual">$100.000</span><span class="precio-moneda">COP</span>
+                    <span class="precio-actual">$150.000</span><span class="precio-moneda">COP</span>
                     <span class="precio-detalle">Sesión de 50 minutos · Presencial en Valledupar u online</span>
                   </div>
                   <ul class="plan-beneficios">
@@ -1582,22 +1582,22 @@
 
               <article class="tarjeta-plan destacada" id="plan-paquete" data-plan="paquete3">
                 <div>
-                  <span class="insignia">15 % de descuento</span>
-                  <h3>Paquete de 3 sesiones</h3>
-                  <p class="plan-desc">Pensado para sostener continuidad durante evaluación, encuadre e inicio del proceso.</p>
+                  <span class="insignia">Paquete de inicio · 10 % dto.</span>
+                  <h3>Paquete inicial de 3 sesiones</h3>
+                  <p class="plan-desc">Disponible una sola vez al iniciar tu proceso; las sesiones posteriores se liquidan a tarifa estándar ($150.000).</p>
                   <div class="precio-bloque">
-                    <span class="precio-anterior">$300.000</span>
-                    <span class="precio-actual">$255.000</span><span class="precio-moneda">COP</span>
-                    <span class="precio-detalle">Ahorras $45.000 · $85.000 por sesión</span>
+                    <span class="precio-anterior">$450.000</span>
+                    <span class="precio-actual">$405.000</span><span class="precio-moneda">COP</span>
+                    <span class="precio-detalle">Ahorras $45.000 · $135.000 por sesión</span>
                   </div>
                   <ul class="plan-beneficios">
-                    <li>3 sesiones de 50 minutos cada una</li>
-                    <li>Vigencia de 60 días desde el pago</li>
-                    <li>Modalidad presencial en Valledupar u online</li>
+                    <li>3 sesiones de 50 minutos (solo al inicio del proceso)</li>
+                    <li>Vigencia de 60 días calendario desde el pago</li>
+                    <li>Reembolso proporcional si decides no continuar</li>
                   </ul>
                 </div>
                 <button type="button" class="btn btn-primario js-elegir-plan" data-plan="paquete3">
-                  Elegir paquete de 3 sesiones
+                  Elegir paquete inicial
                 </button>
               </article>
             </div>
@@ -1606,7 +1606,7 @@
               <span><strong>Duración:</strong> 50 minutos por sesión.</span>
               <span><strong>Reserva:</strong> el horario se confirma con el pago previo.</span>
               <span><strong>Reprogramación:</strong> sin costo avisando con mínimo 24 horas de anticipación.</span>
-              <span><strong>Vigencia del paquete:</strong> 60 días calendario.</span>
+              <span><strong>Paquete inicial:</strong> aplica una sola vez por consultante (vigencia 60 días). Si decides pausar o cerrar antes, las sesiones realizadas se liquidan a $150.000 y se reintegra el saldo restante.</span>
             </div>
           </div>
         </section>
@@ -1625,8 +1625,8 @@
                 <div class="grupo-selector">
                   <label>Opción elegida</label>
                   <div class="segmentado" role="group" aria-label="Seleccionar plan">
-                    <button type="button" class="activo js-seg-plan" data-plan="individual">Individual ($100.000)</button>
-                    <button type="button" class="js-seg-plan" data-plan="paquete3">Paquete 3 ($255.000)</button>
+                    <button type="button" class="activo js-seg-plan" data-plan="individual">Individual ($150.000)</button>
+                    <button type="button" class="js-seg-plan" data-plan="paquete3">Paquete inicial ($405.000)</button>
                   </div>
                 </div>
 
@@ -1713,9 +1713,9 @@
                   <div class="dato-copiable">
                     <div>
                       <span class="dato-etiqueta">Valor a transferir (<span id="etiqueta-plan-pago">Sesión individual</span>)</span>
-                      <span class="dato-valor" id="texto-monto">$100.000 COP</span>
+                      <span class="dato-valor" id="texto-monto">$150.000 COP</span>
                     </div>
-                    <button type="button" class="btn-copiar" id="btn-copiar-monto" data-copiar="100000">Copiar monto</button>
+                    <button type="button" class="btn-copiar" id="btn-copiar-monto" data-copiar="150000">Copiar monto</button>
                   </div>
 
                   <div class="dato-copiable" style="margin-bottom:0;">
@@ -1753,8 +1753,8 @@
                   </div>
 
                   <div class="resumen-seleccion">
-                    <div>Plan: <strong id="resumen-plan">Sesión individual ($100.000 COP)</strong></div>
-                    <div>Modalidad: <strong id="resumen-mod">Online (videollamada)</strong></div>
+                    <div>Plan: <strong id="resumen-plan">Sesión individual ($150.000 COP)</strong></div>
+                    <div>Modalidad: <strong id="resumen-mod">Presencial en Valledupar</strong></div>
                   </div>
 
                   <a id="btn-comprobante-wa" href="#" target="_blank" rel="noopener" class="btn btn-ambar" style="width:100%;">
@@ -1787,8 +1787,8 @@
               </details>
 
               <details>
-                <summary>¿Cómo se usan las 3 sesiones del paquete?</summary>
-                <p>El paquete tiene una vigencia de 60 días calendario desde la fecha de pago. Puedes agendar las tres sesiones de manera semanal o quincenal según lo que acordemos en tu primera consulta.</p>
+                <summary>¿Cómo funciona el paquete inicial de 3 sesiones?</summary>
+                <p>Está disponible una sola vez por consultante como punto de entrada (10 % de descuento: $405.000 COP; sesiones posteriores a tarifa estándar de $150.000). Tiene vigencia de 60 días calendario y puedes agendar las sesiones de forma semanal o quincenal. Si decides pausar o terminar antes de las 3 sesiones, las ya realizadas se liquidan a tarifa plena ($150.000) y se reintegra el saldo restante.</p>
               </details>
 
               <details>
@@ -1850,11 +1850,11 @@
           </div>
           <div class="ficha-fila">
             <span class="ficha-clave">Valor</span>
-            <span class="ficha-valor ficha-valor-ambar" id="franja-monto">$100.000 COP</span>
+            <span class="ficha-valor ficha-valor-ambar" id="franja-monto">$150.000 COP</span>
           </div>
           <div class="ficha-fila">
             <span class="ficha-clave">Modalidad</span>
-            <span class="ficha-valor" id="franja-mod">Online</span>
+            <span class="ficha-valor" id="franja-mod">Presencial · Valledupar</span>
           </div>
           <div class="ficha-fila">
             <span class="ficha-clave">Duración</span>
@@ -1910,16 +1910,16 @@
       individual: {
         nombre: "Sesión individual",
         nombreCorto: "Sesión individual",
-        precioTexto: "$100.000 COP",
-        precioNumero: "100000",
-        resumen: "Sesión individual ($100.000 COP)"
+        precioTexto: "$150.000 COP",
+        precioNumero: "150000",
+        resumen: "Sesión individual ($150.000 COP)"
       },
       paquete3: {
-        nombre: "Paquete de 3 sesiones (15 % dto.)",
-        nombreCorto: "Paquete 3 sesiones",
-        precioTexto: "$255.000 COP",
-        precioNumero: "255000",
-        resumen: "Paquete de 3 sesiones ($255.000 COP)"
+        nombre: "Paquete inicial de 3 sesiones (10 % dto.)",
+        nombreCorto: "Paquete inicial (3 ses.)",
+        precioTexto: "$405.000 COP",
+        precioNumero: "405000",
+        resumen: "Paquete inicial de 3 sesiones ($405.000 COP)"
       }
     };
 
