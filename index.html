@@ -993,6 +993,21 @@
       display: block;
     }
 
+    .aviso-reserva-ok {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radio-sm);
+      background: var(--agua);
+      border: 1.5px solid var(--principal);
+      color: var(--tinta);
+      font-size: 0.94rem;
+    }
+
+    .aviso-reserva-ok.visible {
+      display: block;
+    }
+
     /* Bloque QR Bre-B integrado */
     .bloque-qr {
       margin-top: 14px;
@@ -1442,6 +1457,9 @@
             </div>
 
             <div class="panel-interactivo">
+              <div id="aviso-reserva-ok" class="aviso-reserva-ok" role="status" aria-live="polite">
+                <strong>Solicitud de horario registrada.</strong> Realiza ahora tu transferencia por Bre-B o Nequi y envía el comprobante por WhatsApp para confirmar tu cita.
+              </div>
               <div class="grid-pago">
                 <div class="caja-nequi">
                   <div class="nequi-encabezado">
@@ -1819,6 +1837,19 @@
       );
       secciones.forEach((s) => obs.observe(s));
     }
+
+    // Redirección automática gratuita al bloque #pago cuando el consultante completa la reserva en el embed de Cal.com
+    window.addEventListener("message", (event) => {
+      if (!event.origin || !event.origin.includes("cal.com")) return;
+      const datos = event.data;
+      const tipo = typeof datos === "string" ? datos : (datos && (datos.type || datos.action || datos.event));
+      if (tipo && String(tipo).toLowerCase().includes("bookingsuccessful")) {
+        const aviso = document.getElementById("aviso-reserva-ok");
+        if (aviso) aviso.classList.add("visible");
+        const secPago = document.getElementById("pago");
+        if (secPago) secPago.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
 
     actualizarInterfaz();
   </script>
