@@ -653,6 +653,18 @@
       font-weight: 700;
     }
 
+    /* Modo seguimiento: oculta el paquete inicial para pacientes que ya lo tomaron */
+    body.modo-seguimiento #plan-paquete,
+    body.modo-seguimiento #grupo-selector-plan,
+    body.modo-seguimiento #regla-paquete,
+    body.modo-seguimiento #faq-paquete {
+      display: none !important;
+    }
+
+    body.modo-seguimiento .grid-tarifas {
+      grid-template-columns: minmax(0, 520px);
+    }
+
     /* Tarifas */
     .grid-tarifas {
       display: grid;
@@ -1606,7 +1618,7 @@
               <span><strong>Duración:</strong> 50 minutos por sesión.</span>
               <span><strong>Reserva:</strong> el horario se confirma con el pago previo.</span>
               <span><strong>Reprogramación:</strong> sin costo avisando con mínimo 24 horas de anticipación.</span>
-              <span><strong>Paquete inicial:</strong> aplica una sola vez por consultante (vigencia 60 días). Si decides pausar o cerrar antes, las sesiones realizadas se liquidan a $150.000 y se reintegra el saldo restante.</span>
+              <span id="regla-paquete"><strong>Paquete inicial:</strong> aplica una sola vez por consultante (vigencia 60 días). Si decides pausar o cerrar antes, las sesiones realizadas se liquidan a $150.000 y se reintegra el saldo restante.</span>
             </div>
           </div>
         </section>
@@ -1622,7 +1634,7 @@
 
             <div class="panel-interactivo">
               <div class="controles-fila">
-                <div class="grupo-selector">
+                <div class="grupo-selector" id="grupo-selector-plan">
                   <label>Opción elegida</label>
                   <div class="segmentado" role="group" aria-label="Seleccionar plan">
                     <button type="button" class="activo js-seg-plan" data-plan="individual">Individual ($150.000)</button>
@@ -1786,7 +1798,7 @@
                 <p>Puedes reprogramar sin costo avisando por WhatsApp con al menos 24 horas de anticipación. Si se cancela con menos tiempo o no asistes sin aviso previo, la sesión se da por tomada.</p>
               </details>
 
-              <details>
+              <details id="faq-paquete">
                 <summary>¿Cómo funciona el paquete inicial de 3 sesiones?</summary>
                 <p>Es una opción disponible una sola vez por consultante para facilitar el inicio del proceso con un 10 % de descuento ($405.000 COP; sesiones posteriores a tarifa estándar de $150.000). Estas tres sesiones no representan un proceso cerrado ni un plazo fijo de resultados: son un bloque de entrada para evaluar con calma qué estás viviendo, acordar objetivos y verificar si esta forma de trabajo encaja contigo. Tiene vigencia de 60 días calendario y puedes agendar de forma semanal o quincenal. Si decides pausar o terminar antes de completar las 3 sesiones, las ya realizadas se liquidan a tarifa estándar ($150.000) y se reintegra el saldo restante.</p>
               </details>
@@ -2144,6 +2156,35 @@
         abrirSeccionPago(true);
       }
     });
+
+    // Modo seguimiento (?seguimiento=1 o paquete inicial ya usado en este dispositivo)
+    const CLAVE_PAQUETE_USADO = "jb_paquete_inicial_usado";
+    const paramsUrl = new URLSearchParams(window.location.search);
+
+    if (paramsUrl.get("inicio") === "1") {
+      try { localStorage.removeItem(CLAVE_PAQUETE_USADO); } catch {}
+    } else if (paramsUrl.get("seguimiento") === "1") {
+      try { localStorage.setItem(CLAVE_PAQUETE_USADO, "1"); } catch {}
+    }
+
+    let paqueteYaUsado = false;
+    try {
+      paqueteYaUsado = localStorage.getItem(CLAVE_PAQUETE_USADO) === "1";
+    } catch {}
+
+    if (paqueteYaUsado) {
+      document.body.classList.add("modo-seguimiento");
+      estado.plan = "individual";
+    }
+
+    const btnComprobante = document.getElementById("btn-comprobante-wa");
+    if (btnComprobante) {
+      btnComprobante.addEventListener("click", () => {
+        if (estado.plan === "paquete3") {
+          try { localStorage.setItem(CLAVE_PAQUETE_USADO, "1"); } catch {}
+        }
+      });
+    }
 
     // Visor ampliado del código QR
     const modalQr = document.getElementById("modal-qr");
