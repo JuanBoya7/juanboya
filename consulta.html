@@ -1700,13 +1700,13 @@
                   </div>
 
                   <div class="bloque-qr">
-                    <div class="qr-marco">
+                    <button type="button" class="qr-marco js-abrir-qr" aria-label="Ampliar código QR Bre-B">
                       <img src="assets/qr-breb.png" alt="Código QR Bre-B · @jubogu1" loading="lazy">
-                    </div>
+                    </button>
                     <div class="qr-info">
                       <p class="qr-titulo">Escanea el código QR</p>
                       <p class="qr-texto">Desde la app de tu banco o billetera puedes escanear este código para pagar directo con Bre-B (<strong>@jubogu1</strong>).</p>
-                      <a href="assets/qr-breb.png" download="QR-BreB-Juan-Boya.png" class="btn-descargar-qr">Descargar QR</a>
+                      <button type="button" class="btn-descargar-qr js-abrir-qr" style="cursor:pointer; font-family:inherit;">Ampliar QR</button>
                     </div>
                   </div>
 
@@ -1991,25 +1991,7 @@
     document.querySelectorAll(".js-elegir-plan").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.plan = btn.dataset.plan;
-        // Visor ampliado del código QR
-    const modalQr = document.getElementById("modal-qr");
-    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
-    if (modalQr) {
-      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
-        el.addEventListener("click", () => modalQr.classList.add("abierto"));
-      });
-      if (btnCerrarQr) {
-        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
-      }
-      modalQr.addEventListener("click", (e) => {
-        if (e.target === modalQr) modalQr.classList.remove("abierto");
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") modalQr.classList.remove("abierto");
-      });
-    }
-
-    actualizarInterfaz();
+        actualizarInterfaz();
         document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -2017,50 +1999,14 @@
     document.querySelectorAll(".js-seg-plan").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.plan = btn.dataset.plan;
-        // Visor ampliado del código QR
-    const modalQr = document.getElementById("modal-qr");
-    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
-    if (modalQr) {
-      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
-        el.addEventListener("click", () => modalQr.classList.add("abierto"));
-      });
-      if (btnCerrarQr) {
-        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
-      }
-      modalQr.addEventListener("click", (e) => {
-        if (e.target === modalQr) modalQr.classList.remove("abierto");
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") modalQr.classList.remove("abierto");
-      });
-    }
-
-    actualizarInterfaz();
+        actualizarInterfaz();
       });
     });
 
     document.querySelectorAll(".js-seg-mod").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.modalidad = btn.dataset.mod;
-        // Visor ampliado del código QR
-    const modalQr = document.getElementById("modal-qr");
-    const btnCerrarQr = document.getElementById("btn-cerrar-qr");
-    if (modalQr) {
-      document.querySelectorAll(".js-abrir-qr").forEach((el) => {
-        el.addEventListener("click", () => modalQr.classList.add("abierto"));
-      });
-      if (btnCerrarQr) {
-        btnCerrarQr.addEventListener("click", () => modalQr.classList.remove("abierto"));
-      }
-      modalQr.addEventListener("click", (e) => {
-        if (e.target === modalQr) modalQr.classList.remove("abierto");
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") modalQr.classList.remove("abierto");
-      });
-    }
-
-    actualizarInterfaz();
+        actualizarInterfaz();
       });
     });
 
