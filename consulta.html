@@ -429,10 +429,60 @@
     }
 
     .acciones-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .acciones-hero .btn {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.93rem;
+    }
+
+    /* Accesos secundarios como enlaces sobrios (sin competir con los botones) */
+    .hub-rapido {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
+      gap: 8px 14px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    .chip-enlace {
+      color: var(--principal);
+      opacity: 0.9;
+      transition: opacity 0.18s, color 0.18s;
+      padding: 2px 0;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .chip-enlace:hover {
+      opacity: 1;
+      color: var(--tinta);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: transparent;
+    }
+
+    .sep-enlace {
+      color: rgba(19, 67, 73, 0.35);
+      user-select: none;
+    }
+
+    @media (max-width: 560px) {
+      .acciones-hero {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 10px;
+      }
     }
 
     .btn {
@@ -1468,8 +1518,10 @@
 
               <div class="hub-rapido" aria-label="Accesos directos">
                 <a id="enlace-instagram" href="#" class="chip-enlace" target="_blank" rel="noopener" style="display:none;">Instagram</a>
-                <a id="enlace-whatsapp-hero" href="#" class="chip-enlace" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+                <a id="enlace-whatsapp-hero" href="#" class="chip-enlace" target="_blank" rel="noopener">WhatsApp</a>
+                <span class="sep-enlace" aria-hidden="true">·</span>
                 <a href="#pago" class="chip-enlace">Datos de pago</a>
+                <span class="sep-enlace" aria-hidden="true">·</span>
                 <a href="#preguntas" class="chip-enlace">Preguntas frecuentes</a>
               </div>
             </div>
