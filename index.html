@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juan Boya · Psicólogo clínico · Consulta para adultos</title>
-  <meta name="description" content="Psicoterapia para adultos basada en la evidencia, con enfoque contextual. Agenda, tarifas, guía de primera consulta y recursos gratuitos. Online y presencial en Valledupar.">
+  <meta name="description" content="Psicoterapia para adultos basada en la evidencia, con enfoque contextual. Consulta presencial en Valledupar y online. Juan Boya, Psicólogo clínico, Mgtr. en Psicología Clínica y de la Salud.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,29 @@
 
     .hub-credenciales {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 16px;
+      flex-direction: column;
+      gap: 3px;
       font-size: 0.88rem;
-      color: rgba(19, 67, 73, 0.8);
+      color: rgba(19, 67, 73, 0.84);
       margin-top: 6px;
+    }
+
+    .hub-titulo-una-linea {
+      white-space: nowrap;
+      font-size: clamp(0.70rem, 3.1vw, 0.88rem);
+      line-height: 1.3;
+    }
+
+    @media (max-width: 520px) {
+      .hub-perfil {
+        gap: 12px;
+      }
+
+      .hub-avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+      }
     }
 
     .redes-fila {
@@ -106,11 +124,11 @@
                 <div>
                   <div class="etiqueta-superior" style="margin-bottom:4px;">
                     <span class="punto-ambar" aria-hidden="true"></span>
-                    Online y presencial · Valledupar
+                    Presencial en Valledupar y online
                   </div>
                   <div class="hub-credenciales">
                     <span><strong>Juan Boya</strong> · Psicólogo clínico</span>
-                    <span>Mgtr. en Psicología Clínica y de la Salud</span>
+                    <span class="hub-titulo-una-linea">Mgtr. en Psicología Clínica y de la Salud</span>
                     <span>Docente universitario · T.P. 186609</span>
                   </div>
                 </div>
@@ -141,7 +159,7 @@
                 <a href="primera-consulta.html" class="hub-item">
                   <span class="hub-item-texto">
                     <span class="hub-item-titulo">¿Cómo es la primera consulta?</span>
-                    <span class="hub-item-sub">Qué pasa en los primeros 50 minutos y cómo prepararte (online o presencial)</span>
+                    <span class="hub-item-sub">Qué pasa en los primeros 50 minutos y cómo prepararte (presencial o online)</span>
                   </span>
                   <span class="hub-flecha" aria-hidden="true">→</span>
                 </a>
@@ -215,7 +233,7 @@
       <div class="franja-ficha">
         <p class="franja-ficha-titulo">Consulta particular · Adultos</p>
         <p class="franja-ficha-texto">
-          Sesiones de <strong>50 min</strong> los sábados, online (Google Meet) o presencial en Valledupar. Pago directo sin comisiones por Bre-B y Nequi.
+          Sesiones de <strong>50 min</strong> los sábados, <strong>presencial en Valledupar</strong> y online (Google Meet). Pago directo sin comisiones por Bre-B y Nequi.
         </p>
         <a href="consulta.html#agendar" class="franja-btn">Ver disponibilidad</a>
         <p class="franja-nota">Desde $100.000 COP · Paquete 3 sesiones $255.000</p>
