@@ -24,7 +24,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--tinta);
   background-color: var(--crema);
   background-image: radial-gradient(rgba(19, 67, 73, 0.03) 1px, transparent 0);
@@ -95,7 +95,7 @@ a { color: var(--principal); text-decoration: none; }
 }
 
 .marca-nombre {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-weight: 600;
   font-size: 1.06rem;
   letter-spacing: -0.01em;
@@ -316,7 +316,7 @@ section { padding: 34px 0; }
 }
 
 h1 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-weight: 600;
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1.15;
@@ -327,7 +327,7 @@ h1 {
 }
 
 h2 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-weight: 600;
   font-size: clamp(1.45rem, 2.4vw, 1.95rem);
   line-height: 1.24;
@@ -336,7 +336,7 @@ h2 {
 }
 
 h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-weight: 600;
   font-size: 1.14rem;
   margin: 0 0 8px;
@@ -344,12 +344,13 @@ h3 {
 }
 
 .acento-caligrafico {
-  font-family: 'Great Vibes', cursive;
-  font-weight: 400;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
   color: var(--ambar);
-  font-size: 1.24em;
-  line-height: 0.9;
-  padding-right: 4px;
+  font-size: 1.04em;
+  line-height: inherit;
+  padding-right: 2px;
 }
 
 .lead {
@@ -495,7 +496,7 @@ h3 {
 }
 
 .hub-item-titulo {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 1.04rem;
   font-weight: 600;
   line-height: 1.25;
@@ -506,7 +507,7 @@ h3 {
 }
 
 .hub-item-util .hub-item-titulo {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -561,7 +562,7 @@ footer {
 .pie-logo { height: 50px; width: auto; }
 
 .pie-nombre {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 1.12rem;
   color: var(--crema);
   margin: 0 0 4px;
