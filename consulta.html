@@ -847,19 +847,38 @@
       color: var(--crema);
     }
 
+    .agenda-ubicacion {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: -6px 0 18px;
+      padding: 11px 16px;
+      border-radius: var(--radio-sm);
+      background: rgba(220, 235, 234, 0.55);
+      border: 1px solid var(--borde);
+      font-size: 0.9rem;
+      color: var(--tinta);
+    }
+
+    .agenda-ubicacion strong {
+      color: var(--principal-oscuro);
+    }
+
     .agenda-marco {
       border-radius: var(--radio);
       overflow: hidden;
       border: 1px solid var(--borde);
       background: #fff;
-      min-height: 540px;
+      min-height: 700px;
     }
 
     .agenda-marco iframe {
       width: 100%;
-      height: 580px;
+      height: 740px;
       border: 0;
       display: block;
+      transition: height 0.2s ease;
     }
 
     .agenda-confirmada {
@@ -1651,6 +1670,10 @@
                 </div>
               </div>
 
+              <div id="agenda-ubicacion" class="agenda-ubicacion" aria-live="polite">
+                <strong>Consultorio:</strong> Centro Empresarial Critérium · Calle 13 #17-97, Valledupar, Cesar · Sesión de 50 min
+              </div>
+
               <div id="bloque-cal" class="agenda-marco" style="display:none;">
                 <iframe id="iframe-cal" title="Agenda de citas · Juan Boya" loading="lazy"></iframe>
               </div>
@@ -1988,6 +2011,14 @@
         `Hola Juan, realicé el pago para ${planInfo.resumen} en modalidad ${estado.modalidad}. Adjunto mi comprobante para confirmar el horario.`
       );
 
+      // Franja de ubicación/modalidad visible al primer vistazo sobre el calendario
+      const elUbicacion = document.getElementById("agenda-ubicacion");
+      if (elUbicacion) {
+        elUbicacion.innerHTML = estado.modalidad.startsWith("Online")
+          ? "<strong>Videollamada privada:</strong> Google Meet (enlace enviado al confirmar tu cita) · Sesión de 50 min"
+          : "<strong>Consultorio:</strong> Centro Empresarial Critérium · Calle 13 #17-97, Valledupar, Cesar · Sesión de 50 min";
+      }
+
       // Agenda Cal.com sincronizada con la modalidad elegida
       const calActual = estado.modalidad.startsWith("Online")
         ? (CONFIG.calUrlOnline || CONFIG.calUrlPresencial)
@@ -1997,7 +2028,7 @@
       const iframeCal = document.getElementById("iframe-cal");
       if (calActual) {
         const sep = calActual.includes("?") ? "&" : "?";
-        const embedUrl = `${calActual}${sep}embed=true&theme=light&primaryColor=1F6F78`;
+        const embedUrl = `${calActual}${sep}embed=true&layout=month_view&theme=light&primaryColor=1F6F78`;
         if (iframeCal.dataset.srcActual !== embedUrl) {
           iframeCal.src = embedUrl;
           iframeCal.dataset.srcActual = embedUrl;
@@ -2147,13 +2178,23 @@
       if (desplegable) desplegable.open = true;
     }
 
-    // Redirección automática gratuita al bloque #pago cuando el consultante completa la reserva en el embed de Cal.com
+    // Redirección automática y ajuste de altura del embed de Cal.com (evita scroll interno)
     window.addEventListener("message", (event) => {
       if (!event.origin || !event.origin.includes("cal.com")) return;
       const datos = event.data;
       const tipo = typeof datos === "string" ? datos : (datos && (datos.type || datos.action || datos.event));
       if (tipo && String(tipo).toLowerCase().includes("bookingsuccessful")) {
         abrirSeccionPago(true);
+      }
+      if (datos && typeof datos === "object") {
+        const altura =
+          (datos.data && (datos.data.iframeHeight || datos.data.height)) ||
+          datos.iframeHeight ||
+          (tipo === "__dimensionChanged" && datos.data && datos.data.height);
+        if (typeof altura === "number" && altura > 400 && altura < 2400) {
+          const iframeCal = document.getElementById("iframe-cal");
+          if (iframeCal) iframeCal.style.height = `${Math.max(700, Math.ceil(altura) + 24)}px`;
+        }
       }
     });
 
