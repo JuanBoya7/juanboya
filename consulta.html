@@ -1523,9 +1523,10 @@
 
               <div class="hub-rapido" aria-label="Accesos directos">
                 <a id="enlace-instagram" href="#" class="chip-enlace" target="_blank" rel="noopener" style="display:none;">Instagram</a>
-                <a id="enlace-whatsapp-hero" href="#" class="chip-enlace" target="_blank" rel="noopener">WhatsApp</a>
                 <span class="sep-enlace" aria-hidden="true">·</span>
-                <a href="#pago" class="chip-enlace">Datos de pago</a>
+                <a id="enlace-tiktok" href="#" class="chip-enlace" target="_blank" rel="noopener" style="display:none;">TikTok</a>
+                <span class="sep-enlace" aria-hidden="true">·</span>
+                <a id="enlace-whatsapp-hero" href="#" class="chip-enlace" target="_blank" rel="noopener">WhatsApp</a>
                 <span class="sep-enlace" aria-hidden="true">·</span>
                 <a href="#preguntas" class="chip-enlace">Preguntas frecuentes</a>
               </div>
@@ -1927,8 +1928,9 @@
       nequiNumero: "3002093912",
       nequiVisible: "300 209 3912",
 
-      // Perfil oficial de Instagram
+      // Perfiles oficiales en redes
       instagramUrl: "https://www.instagram.com/juanboyag/",
+      tiktokUrl: "https://www.tiktok.com/@juanboyag",
 
       // Enlaces de Cal.com conectados (Online y Presencial · Valledupar)
       calUrlOnline: "https://cal.com/juanboya/consulta-online",
@@ -2055,6 +2057,11 @@
       const ig = document.getElementById("enlace-instagram");
       ig.href = CONFIG.instagramUrl;
       ig.style.display = "inline-flex";
+    }
+    if (CONFIG.tiktokUrl) {
+      const tt = document.getElementById("enlace-tiktok");
+      tt.href = CONFIG.tiktokUrl;
+      tt.style.display = "inline-flex";
     }
 
     document.querySelectorAll(".js-elegir-plan").forEach((btn) => {
