@@ -91,6 +91,19 @@
       border-color: var(--principal);
     }
 
+    @media (max-width: 560px) {
+      .redes-fila {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+
+      .chip-red {
+        padding: 7px 10px;
+        font-size: clamp(0.72rem, 2.95vw, 0.82rem);
+        white-space: nowrap;
+      }
+    }
+
     .aviso-urgencias {
       margin-top: 28px;
       padding: 15px 18px;
