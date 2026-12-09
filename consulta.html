@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="assets/metricas.js"></script>
   <style>
     :root {
       --tinta: #134349;
@@ -2192,6 +2193,7 @@
       const datos = event.data;
       const tipo = typeof datos === "string" ? datos : (datos && (datos.type || datos.action || datos.event));
       if (tipo && String(tipo).toLowerCase().includes("bookingsuccessful")) {
+        if (window.JBMetricas) window.JBMetricas.registrarReserva(estado.plan, estado.modalidad);
         abrirSeccionPago(true);
       }
       if (datos && typeof datos === "object") {
