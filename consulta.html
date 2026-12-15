@@ -655,11 +655,11 @@
       font-weight: 700;
     }
 
-    /* Modo seguimiento: oculta el paquete inicial para pacientes que ya lo tomaron */
-    body.modo-seguimiento #plan-paquete,
+    /* Modo seguimiento: oculta el descuento de primera consulta a quien ya está en proceso */
+    body.modo-seguimiento #plan-primera,
     body.modo-seguimiento #grupo-selector-plan,
-    body.modo-seguimiento #regla-paquete,
-    body.modo-seguimiento #faq-paquete {
+    body.modo-seguimiento #regla-primera,
+    body.modo-seguimiento #faq-primera {
       display: none !important;
     }
 
@@ -1520,7 +1520,7 @@
 
               <div class="acciones-hero">
                 <a href="#agendar" class="btn btn-primario">Agendar primera consulta</a>
-                <a href="#tarifas" class="btn btn-secundario">Ver tarifas y paquete</a>
+                <a href="#tarifas" class="btn btn-secundario">Ver tarifas</a>
               </div>
 
               <div class="hub-rapido" aria-label="Accesos directos">
@@ -1594,11 +1594,32 @@
             </div>
 
             <div class="grid-tarifas">
-              <article class="tarjeta-plan seleccionada" id="plan-individual" data-plan="individual">
+              <article class="tarjeta-plan destacada seleccionada" id="plan-primera" data-plan="primera">
+                <div>
+                  <span class="insignia">Primera consulta · 30 % dto.</span>
+                  <h3>Primera consulta</h3>
+                  <p class="plan-desc">Una sesión para entender con calma lo que estás viviendo y decidir juntos cómo seguir, sin pagar varias sesiones por adelantado.</p>
+                  <div class="precio-bloque">
+                    <span class="precio-anterior">$150.000</span>
+                    <span class="precio-actual">$105.000</span><span class="precio-moneda">COP</span>
+                    <span class="precio-detalle">Ahorras $45.000 · Una sola vez por consultante</span>
+                  </div>
+                  <ul class="plan-beneficios">
+                    <li>Sesión de 50 minutos, presencial en Valledupar u online</li>
+                    <li>Aplica solo a tu primera consulta</li>
+                    <li>Sin paquetes: después decides si continúas</li>
+                  </ul>
+                </div>
+                <button type="button" class="btn btn-primario js-elegir-plan" data-plan="primera">
+                  Elegir primera consulta
+                </button>
+              </article>
+
+              <article class="tarjeta-plan" id="plan-individual" data-plan="individual">
                 <div>
                   <span class="insignia">Tarifa estándar</span>
                   <h3>Sesión individual</h3>
-                  <p class="plan-desc">Ideal para iniciar tu primera consulta de evaluación o continuar sesión a sesión.</p>
+                  <p class="plan-desc">Para las sesiones siguientes de tu proceso, que se pagan una a una.</p>
                   <div class="precio-bloque">
                     <span class="precio-actual">$150.000</span><span class="precio-moneda">COP</span>
                     <span class="precio-detalle">Sesión de 50 minutos · Presencial en Valledupar u online</span>
@@ -1614,33 +1635,13 @@
                 </button>
               </article>
 
-              <article class="tarjeta-plan destacada" id="plan-paquete" data-plan="paquete3">
-                <div>
-                  <span class="insignia">Paquete de inicio · 10 % dto.</span>
-                  <h3>Paquete inicial de 3 sesiones</h3>
-                  <p class="plan-desc">Disponible una sola vez al iniciar tu proceso; las sesiones posteriores se liquidan a tarifa estándar ($150.000).</p>
-                  <div class="precio-bloque">
-                    <span class="precio-anterior">$450.000</span>
-                    <span class="precio-actual">$405.000</span><span class="precio-moneda">COP</span>
-                    <span class="precio-detalle">Ahorras $45.000 · $135.000 por sesión</span>
-                  </div>
-                  <ul class="plan-beneficios">
-                    <li>3 sesiones de 50 minutos (solo al inicio del proceso)</li>
-                    <li>Vigencia de 60 días calendario desde el pago</li>
-                    <li>Reembolso del saldo si decides cerrar (sesiones tomadas a tarifa estándar)</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-primario js-elegir-plan" data-plan="paquete3">
-                  Elegir paquete inicial
-                </button>
-              </article>
             </div>
 
             <div class="reglas-cortas">
               <span><strong>Duración:</strong> 50 minutos por sesión.</span>
               <span><strong>Reserva:</strong> el horario se confirma con el pago previo.</span>
               <span><strong>Reprogramación:</strong> sin costo avisando con mínimo 24 horas de anticipación.</span>
-              <span id="regla-paquete"><strong>Paquete inicial:</strong> aplica una sola vez por consultante (vigencia 60 días). Si decides pausar o cerrar antes, las sesiones realizadas se liquidan a $150.000 y se reintegra el saldo restante.</span>
+              <span id="regla-primera"><strong>Primera consulta:</strong> el 30 % de descuento aplica una sola vez por consultante. Si la reprogramas con 24 horas de aviso, lo conservas.</span>
             </div>
           </div>
         </section>
@@ -1659,8 +1660,8 @@
                 <div class="grupo-selector" id="grupo-selector-plan">
                   <label>Opción elegida</label>
                   <div class="segmentado" role="group" aria-label="Seleccionar plan">
-                    <button type="button" class="activo js-seg-plan" data-plan="individual">Individual ($150.000)</button>
-                    <button type="button" class="js-seg-plan" data-plan="paquete3">Paquete inicial ($405.000)</button>
+                    <button type="button" class="activo js-seg-plan" data-plan="primera">Primera consulta ($105.000)</button>
+                    <button type="button" class="js-seg-plan" data-plan="individual">Individual ($150.000)</button>
                   </div>
                 </div>
 
@@ -1750,8 +1751,8 @@
 
                   <div class="dato-copiable">
                     <div>
-                      <span class="dato-etiqueta">Valor a transferir (<span id="etiqueta-plan-pago">Sesión individual</span>)</span>
-                      <span class="dato-valor" id="texto-monto">$150.000 COP</span>
+                      <span class="dato-etiqueta">Valor a transferir (<span id="etiqueta-plan-pago">Primera consulta (30 % dto.)</span>)</span>
+                      <span class="dato-valor" id="texto-monto">$105.000 COP</span>
                     </div>
                     <button type="button" class="btn-copiar" id="btn-copiar-monto" data-copiar="150000">Copiar monto</button>
                   </div>
@@ -1791,7 +1792,7 @@
                   </div>
 
                   <div class="resumen-seleccion">
-                    <div>Plan: <strong id="resumen-plan">Sesión individual ($150.000 COP)</strong></div>
+                    <div>Plan: <strong id="resumen-plan">Primera consulta con 30 % de descuento ($105.000 COP)</strong></div>
                     <div>Modalidad: <strong id="resumen-mod">Presencial en Valledupar</strong></div>
                   </div>
 
@@ -1824,9 +1825,19 @@
                 <p>Puedes reprogramar sin costo avisando por WhatsApp con al menos 24 horas de anticipación. Si se cancela con menos tiempo o no asistes sin aviso previo, la sesión se da por tomada.</p>
               </details>
 
-              <details id="faq-paquete">
-                <summary>¿Cómo funciona el paquete inicial de 3 sesiones?</summary>
-                <p>Es una opción disponible una sola vez por consultante para facilitar el inicio del proceso con un 10 % de descuento ($405.000 COP; sesiones posteriores a tarifa estándar de $150.000). Estas tres sesiones no representan un proceso cerrado ni un plazo fijo de resultados: son un bloque de entrada para evaluar con calma qué estás viviendo, acordar objetivos y verificar si esta forma de trabajo encaja contigo. Tiene vigencia de 60 días calendario y puedes agendar de forma semanal o quincenal. Si decides pausar o terminar antes de completar las 3 sesiones, las ya realizadas se liquidan a tarifa estándar ($150.000) y se reintegra el saldo restante.</p>
+              <details id="faq-primera">
+                <summary>¿Cómo funciona el descuento de la primera consulta?</summary>
+                <p>Tu primera consulta tiene un 30 % de descuento: pagas $105.000 COP en lugar de $150.000, presencial u online. Es una sesión de 50 minutos para entender con calma qué estás viviendo, conocer tu historia y acordar si tiene sentido continuar y con qué objetivos. El descuento aplica una sola vez por consultante y no te compromete a un número de sesiones.</p>
+              </details>
+
+              <details>
+                <summary>¿Tengo que pagar varias sesiones por adelantado?</summary>
+                <p>No. Cada sesión se paga antes de su horario, una a la vez. Si decides continuar después de la primera consulta, las siguientes tienen la tarifa estándar de $150.000 COP y acordamos juntos la frecuencia (semanal o quincenal) según lo que necesites.</p>
+              </details>
+
+              <details>
+                <summary>¿Qué pasa si reprogramo o no asisto a la primera consulta?</summary>
+                <p>Si la reprogramas avisando con al menos 24 horas de anticipación, conservas el descuento en la nueva fecha. Si no asistes sin aviso previo, la sesión se da por tomada y el descuento ya queda usado.</p>
               </details>
 
               <details>
@@ -1884,11 +1895,11 @@
         <div class="franja-ficha-datos">
           <div class="ficha-fila">
             <span class="ficha-clave">Opción</span>
-            <span class="ficha-valor" id="franja-plan">Sesión individual</span>
+            <span class="ficha-valor" id="franja-plan">Primera consulta</span>
           </div>
           <div class="ficha-fila">
             <span class="ficha-clave">Valor</span>
-            <span class="ficha-valor ficha-valor-ambar" id="franja-monto">$150.000 COP</span>
+            <span class="ficha-valor ficha-valor-ambar" id="franja-monto">$105.000 COP</span>
           </div>
           <div class="ficha-fila">
             <span class="ficha-clave">Modalidad</span>
@@ -1940,8 +1951,8 @@
 
       // Opcional a futuro: si activas Wompi o Bold, pega aquí los dos enlaces de cobro
       pasarela: {
-        individual: "",
-        paquete3: ""
+        primera: "",
+        individual: ""
       }
     };
 
@@ -1953,17 +1964,17 @@
         precioNumero: "150000",
         resumen: "Sesión individual ($150.000 COP)"
       },
-      paquete3: {
-        nombre: "Paquete inicial de 3 sesiones (10 % dto.)",
-        nombreCorto: "Paquete inicial (3 ses.)",
-        precioTexto: "$405.000 COP",
-        precioNumero: "405000",
-        resumen: "Paquete inicial de 3 sesiones ($405.000 COP)"
+      primera: {
+        nombre: "Primera consulta (30 % dto.)",
+        nombreCorto: "Primera consulta",
+        precioTexto: "$105.000 COP",
+        precioNumero: "105000",
+        resumen: "Primera consulta con 30 % de descuento ($105.000 COP)"
       }
     };
 
     let estado = {
-      plan: "individual",
+      plan: "primera",
       modalidad: "Presencial en Valledupar"
     };
 
@@ -2208,7 +2219,8 @@
       }
     });
 
-    // Modo seguimiento (?seguimiento=1 o paquete inicial ya usado en este dispositivo)
+    // Modo seguimiento (?seguimiento=1 o primera consulta ya pagada desde este dispositivo).
+    // La clave conserva su nombre antiguo para no perder el modo de quienes ya están en proceso.
     const CLAVE_PAQUETE_USADO = "jb_paquete_inicial_usado";
     const paramsUrl = new URLSearchParams(window.location.search);
 
@@ -2231,7 +2243,7 @@
     const btnComprobante = document.getElementById("btn-comprobante-wa");
     if (btnComprobante) {
       btnComprobante.addEventListener("click", () => {
-        if (estado.plan === "paquete3") {
+        if (estado.plan === "primera") {
           try { localStorage.setItem(CLAVE_PAQUETE_USADO, "1"); } catch {}
         }
       });
