@@ -1,0 +1,20 @@
+/* Opiniones: franja pública */
+#opiniones { padding: 18px 0 34px; }
+.op-tarjeta { border-top: 2px solid var(--ambar); padding: 26px 0 0; }
+.op-titulo { margin-bottom: 20px; }
+.op-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; }
+.op-cifras > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.op-cifras dd { margin: 0; font-family: 'Newsreader', Georgia, serif; color: var(--tinta); line-height: 1.1; }
+.op-cifras strong { font-size: clamp(2.1rem, 4vw, 2.9rem); font-weight: 500; letter-spacing: -0.02em; }
+.op-cifras dd span { font-size: 1.08rem; font-style: italic; color: var(--ambar-oscuro); }
+.op-cifras dt { font-size: 0.92rem; line-height: 1.45; color: rgba(19, 67, 73, 0.86); max-width: 24ch; }
+.op-comentarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borde); }
+.op-comentarios figure { margin: 0; }
+.op-comentarios blockquote { margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.1rem; line-height: 1.45; overflow-wrap: anywhere; }
+.op-comentarios figcaption { font-size: 0.86rem; font-weight: 600; color: var(--ambar-oscuro); }
+.op-mas { margin-top: 18px; padding: 8px 0; background: none; border: 0; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--principal); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.op-nota { margin: 22px 0 0; font-size: 0.8rem; color: rgba(19, 67, 73, 0.78); max-width: 72ch; }
+@media (max-width: 600px) {
+  .op-cifras { grid-template-columns: 1fr; gap: 16px; }
+  .op-cifras dt { max-width: none; }
+}

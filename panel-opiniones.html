@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Opiniones de la consulta</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/suite.css">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    main > section { padding: 26px 0; border-top: 1px solid var(--borde); }
+    h1 { max-width: none; font-size: 2rem; margin: 0; }
+    .cab { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { padding: 10px 18px; font-size: .9rem; }
+    .btn[disabled] { opacity: .5; cursor: default; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; } th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--borde); vertical-align: top; }
+    td.n, th.n { font-variant-numeric: tabular-nums; }
+    .coment { padding: 16px 0; border-bottom: 1px solid var(--borde); } .coment p { margin: 0 0 6px; overflow-wrap: anywhere; }
+    .gris { font-size: .87rem; color: rgba(19,67,73,.8); } .texto { font-family: 'Newsreader', Georgia, serif; font-size: 1.12rem; }
+    #enlace { width: 100%; padding: 11px 13px; border: 1px solid rgba(19,67,73,.32); border-radius: 10px; font: inherit; font-size: .88rem; background: var(--crema-tarjeta); margin: 14px 0 10px; }
+    .tabla { overflow-x: auto; } [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cab"><h1>Opiniones</h1><button class="btn btn-secundario" id="salir" hidden>Salir</button></div>
+    <p id="aviso" role="status"></p>
+    <button class="btn btn-primario" id="entrar" hidden>Entrar con Google</button>
+    <div id="panel" hidden>
+      <section>
+        <h2>Enviar la encuesta</h2>
+        <p class="gris">Cada enlace sirve una vez y vence a los 60 días.</p>
+        <button class="btn btn-primario" id="crear">Crear enlace</button>
+        <div id="nuevo" hidden><input id="enlace" readonly aria-label="Enlace"><div class="fila"><button class="btn btn-secundario" id="copiar">Copiar mensaje</button><a class="btn btn-secundario" id="wa" target="_blank" rel="noopener">Abrir en WhatsApp</a></div></div>
+      </section>
+      <section><h2>En la web</h2><p id="r-estado"></p><div class="fila"><button class="btn btn-primario" id="publicar">Publicar</button><button class="btn btn-secundario" id="ocultar">Quitar de la web</button></div></section>
+      <section><h2>Comentarios</h2><div id="coms"></div></section>
+      <section><h2>Respuestas</h2><p class="gris" id="r-todas"></p><div class="tabla"><table><thead><tr><th>Mes</th><th>Momento</th><th class="n">Escucha</th><th class="n">Importante</th><th class="n">General</th><th>Mantener o cambiar</th></tr></thead><tbody id="filas"></tbody></table></div></section>
+    </div>
+  </main>
+  <script src="assets/opiniones-config.js"></script>
+  <script type="module">
+    const V = "https://www.gstatic.com/firebasejs/11.6.1/";
+    const O = window.OPINIONES;
+    const $ = s => document.querySelector(s);
+    const el = (et, cl, tx) => { const e = document.createElement(et); if (cl) e.className = cl; if (tx != null) e.textContent = tx; return e; };
+    const aviso = t => { $("#aviso").textContent = t || ""; };
+    const mes = ts => { const d = ts.toDate(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+    const mesTxt = m => new Intl.DateTimeFormat("es-CO", { month: "long", year: "numeric" }).format(new Date(m + "-15T12:00:00"));
+    const firma = c => c.forma === "nombre" ? c.nombre : c.forma === "inicial" ? c.nombre + "." : "Sin nombre";
+    const azar = () => { const L = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"; let s = "";
+      while (s.length < 20) for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 216 && s.length < 20) s += L[b % 54]; return s; };
+    let fs, au, db, auth, resp = [], coms = [], publicado = null;
+    const col = async n => (await fs.getDocs(fs.collection(db, n))).docs;
+
+    // Pasa lo recibido a un archivo sin código ni fecha exacta, y borra el original y su invitación.
+    async function archivar() {
+      const rs = await col("respuestas"), invs = await col("invitaciones");
+      // En transacción: si otra pestaña ya lo archivó, no se duplica.
+      for (const { ref, id } of rs) await fs.runTransaction(db, async t => {
+        const d = await t.get(ref), k = await t.get(fs.doc(db, "comentarios", id));
+        if (!d.exists()) return;
+        const x = d.data();
+        t.set(fs.doc(fs.collection(db, "archivo")), { proceso: x.proceso, escucha: x.escucha, importante: x.importante, general: x.general, mejora: x.mejora, mes: mes(x.recibida) });
+        if (k.exists()) { const y = k.data(); t.set(fs.doc(fs.collection(db, "comentarios_archivo")), { texto: y.texto, forma: y.forma, nombre: y.nombre, autoriza: true, version: y.version, autorizado: y.recibido, estado: "pendiente" }); t.delete(k.ref); }
+        t.delete(ref); t.delete(fs.doc(db, "invitaciones", id));
+      });
+      for (const i of invs) if (i.data().vence.toMillis() < Date.now() - 2 * 864e5) await fs.deleteDoc(i.ref);
+    }
+    function resumen() {
+      const t = resp.filter(r => r.proceso === "termino"), ms = t.map(r => r.mes).sort();
+      if (!t.length) return { n: 0 };
+      const a = mesTxt(ms[0]), z = mesTxt(ms[ms.length - 1]);
+      return { n: t.length, escucha: t.filter(r => r.escucha >= 4).length, importante: t.filter(r => r.importante >= 4).length,
+        general: Math.round(t.reduce((s, r) => s + r.general, 0) / t.length * 10) / 10,
+        periodo: a === z ? "en " + a : "de " + a + " a " + z,
+        comentarios: coms.filter(c => c.estado === "aprobado").map(c => ({ id: c.id, texto: c.texto, forma: c.forma, nombre: c.nombre })) };
+    }
+    async function subir() { const r = resumen(); if (r.n < O.minimo) throw new Error("minimo"); await fs.setDoc(fs.doc(db, "publico", "resumen"), r); }
+    async function cargar() {
+      await archivar();
+      resp = (await col("archivo")).map(d => d.data()).sort((a, b) => b.mes.localeCompare(a.mes));
+      coms = (await col("comentarios_archivo")).map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.autorizado.toMillis() - a.autorizado.toMillis());
+      const p = await fs.getDoc(fs.doc(db, "publico", "resumen")); publicado = p.exists() ? p.data() : null;
+      pintar();
+    }
+    function pintar() {
+      const r = resumen();
+      const linea = r.n ? r.escucha + " de " + r.n + " se sintieron escuchados (4 o 5) · " + r.importante + " de " + r.n + " trabajaron en lo importante (4 o 5) · general " + r.general.toFixed(1).replace(".", ",") + " sobre 5. " : "";
+      $("#r-estado").textContent = linea + (r.n < O.minimo ? "Hay " + r.n + " de las " + O.minimo + " respuestas de procesos terminados que hacen falta para publicar." : publicado ? "Publicado con " + publicado.n + " respuestas y " + (publicado.comentarios || []).length + " comentarios." : "Listo para publicar.");
+      $("#publicar").disabled = r.n < O.minimo; $("#publicar").textContent = publicado ? "Actualizar" : "Publicar"; $("#ocultar").hidden = !publicado;
+      $("#coms").replaceChildren(...(coms.length ? coms.map(c => {
+        const d = el("div", "coment"); d.append(el("p", "texto", "«" + c.texto + "»"), el("p", "gris", firma(c) + " · " + (c.estado === "pendiente" ? "por revisar" : publicado && (publicado.comentarios || []).some(x => x.id === c.id) ? "en la web" : "aprobado, sin publicar todavía") + " · autorizado el " + c.autorizado.toDate().toLocaleDateString("es-CO")));
+        const f = el("div", "fila"), bt = (t, fn) => { const b = el("button", "btn btn-secundario", t); b.onclick = () => hacer(b, fn); f.append(b); };
+        if (c.estado === "pendiente") bt("Aprobar", async () => { await fs.updateDoc(fs.doc(db, "comentarios_archivo", c.id), { estado: "aprobado" }); });
+        bt(c.estado === "pendiente" ? "Descartar por privacidad o contenido clínico" : "Retirar", async () => {
+          if (!confirm("Se borra el comentario y, si está en la web, también de ahí. ¿Continuar?")) return;
+          await fs.runTransaction(db, async t => {
+            const ref = fs.doc(db, "publico", "resumen"), p = await t.get(ref);
+            if (p.exists()) t.update(ref, { comentarios: (p.data().comentarios || []).filter(x => x.id !== c.id) });
+            t.delete(fs.doc(db, "comentarios_archivo", c.id));
+          }); });
+        d.append(f); return d; }) : [el("p", "gris", "Aún no hay comentarios.")]));
+      $("#r-todas").textContent = resp.length + " en total. Quienes siguen en proceso no cuentan en la cifra pública.";
+      $("#filas").replaceChildren(...resp.map(x => { const tr = el("tr"); tr.append(el("td", "", x.mes), el("td", "", x.proceso === "termino" ? "Terminó" : "Sigue"), el("td", "n", x.escucha), el("td", "n", x.importante), el("td", "n", x.general), el("td", "", x.mejora)); return tr; }));
+    }
+    async function hacer(b, fn) { b.disabled = true; aviso(""); try { await fn(); await cargar(); } catch (e) { aviso("No se pudo completar: " + (e.code || e.message)); } finally { b.disabled = false; if ($("#publicar") === b) pintar(); } }
+    $("#publicar").onclick = e => hacer(e.target, subir);
+    $("#ocultar").onclick = e => hacer(e.target, () => fs.deleteDoc(fs.doc(db, "publico", "resumen")));
+    let mensaje = "";
+    $("#crear").onclick = e => hacer(e.target, async () => {
+      const c = azar(); await fs.setDoc(fs.doc(db, "invitaciones", c), { vence: fs.Timestamp.fromMillis(Date.now() + 60 * 864e5) });
+      const u = new URL("opinion.html", location.href); u.search = O.emulador ? "?emulador=1" : ""; u.hash = c;
+      mensaje = "Hola. Si quieres, puedes contarme cómo ha sido tu experiencia en la consulta. Son cinco preguntas, toma menos de un minuto y es totalmente voluntario: " + u.href;
+      $("#enlace").value = u.href; $("#wa").href = "https://wa.me/?text=" + encodeURIComponent(mensaje); $("#nuevo").hidden = false;
+    });
+    $("#copiar").onclick = async e => { try { await navigator.clipboard.writeText(mensaje); } catch { return aviso("No se pudo copiar. Copia el enlace a mano."); } e.target.textContent = "Copiado"; setTimeout(() => e.target.textContent = "Copiar mensaje", 1800); };
+    $("#entrar").onclick = async () => { try { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); await au.signInWithPopup(auth, p); } catch (e) { aviso("No se pudo entrar: " + e.code); } };
+    $("#salir").onclick = () => au.signOut(auth);
+    (async () => {
+      if (!O.activo) return aviso("Falta conectar el proyecto de Firebase.");
+      const { initializeApp } = await import(V + "firebase-app.js"); fs = await import(V + "firebase-firestore.js"); au = await import(V + "firebase-auth.js");
+      const app = initializeApp(O.firebase); db = fs.getFirestore(app); auth = au.getAuth(app);
+      if (O.emulador) { fs.connectFirestoreEmulator(db, "127.0.0.1", 8088); au.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); window.__prueba = { au, auth }; }
+      au.onAuthStateChanged(auth, async u => {
+        $("#entrar").hidden = !!u; $("#salir").hidden = !u; $("#panel").hidden = true; aviso("");
+        if (u) try { await cargar(); $("#panel").hidden = false; } catch (e) { aviso(e.code === "permission-denied" ? "Esta cuenta no tiene acceso." : "No se pudieron cargar las opiniones: " + (e.code || e.message)); }
+      });
+    })();
+  </script>
+</body>
+</html>

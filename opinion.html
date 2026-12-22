@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Tu experiencia en la consulta · Juan Boya</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/suite.css">
+  <style>
+    main { max-width: 620px; margin: 0 auto; padding: 32px 20px 56px; }
+    .cab { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .cab img { height: 42px; width: auto; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); max-width: none; }
+    fieldset { border: 0; margin: 0; padding: 24px 0; border-top: 1px solid var(--borde); min-width: 0; }
+    legend, .rotulo { display: block; float: left; width: 100%; padding: 0; margin: 0 0 14px; font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+    legend + * { clear: both; }
+    .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .escala label, .dos label, .tres label { position: relative; cursor: pointer; }
+    label input[type=radio] { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    label input[type=radio] + span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 8px; border: 1px solid rgba(19,67,73,.32); border-radius: 12px; background: var(--crema-tarjeta); font-weight: 600; font-size: .95rem; line-height: 1.25; }
+    label input[type=radio]:hover + span { border-color: var(--principal); }
+    label input[type=radio]:checked + span { background: var(--principal); border-color: var(--principal); color: var(--crema); }
+    label input:focus-visible + span, textarea:focus-visible, input[type=text]:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+    .extremos { display: flex; justify-content: space-between; margin-top: 7px; font-size: .84rem; color: rgba(19,67,73,.8); }
+    textarea, input[type=text] { width: 100%; padding: 12px 14px; border: 1px solid rgba(19,67,73,.32); border-radius: 12px; background: var(--crema-tarjeta); font: inherit; color: var(--tinta); }
+    textarea { min-height: 92px; resize: vertical; display: block; }
+    .ayuda { margin: 8px 0 0; font-size: .86rem; line-height: 1.5; color: rgba(19,67,73,.82); clear: both; }
+    .bloque { margin-top: 20px; }
+    .bloque > label.et, .bloque > p.et { display: block; font-weight: 600; font-size: .95rem; margin: 0 0 8px; }
+    .marca { display: flex; gap: 12px; align-items: flex-start; font-size: .93rem; line-height: 1.5; cursor: pointer; }
+    .marca input { width: 22px; height: 22px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--principal); }
+    .vista { margin: 20px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--ambar); font-family: 'Newsreader', Georgia, serif; font-size: 1.08rem; overflow-wrap: anywhere; }
+    .btn { width: 100%; min-height: 52px; font-size: 1rem; margin-top: 10px; }
+    .btn[disabled] { opacity: .6; cursor: default; }
+    .error { color: #9b2c1f; font-weight: 600; font-size: .93rem; margin: 12px 0 0; }
+    @media (forced-colors: active) { label input[type=radio]:checked + span { outline: 3px solid Highlight; } }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cab"><img src="assets/logo-tinta.png" alt=""><span class="marca-texto"><span class="marca-nombre">Juan Boya</span><span class="marca-sub">Psicólogo clínico</span></span></div>
+
+    <section id="estado" style="padding:0" aria-live="polite"><p class="lead" id="estado-txt">Abriendo…</p></section>
+
+    <form id="f" hidden novalidate>
+      <h1>¿Cómo ha sido tu experiencia en la consulta?</h1>
+      <p class="lead">Son cinco preguntas y toma menos de un minuto. Responder es voluntario y no cambia en nada tu atención.</p>
+      <p class="ayuda" style="margin-bottom:26px">No te pido el nombre. Leo las respuestas para mejorar la consulta; si ya terminaste tu proceso, tus puntuaciones entran en las cifras generales que publico en mi web. Como atiendo a pocas personas, es posible que intuya quién escribe.</p>
+
+        <fieldset>
+          <legend>¿En qué momento estás?</legend>
+          <div class="dos">
+            <label><input type="radio" name="proceso" value="sigue" required><span>Sigo en proceso</span></label>
+            <label><input type="radio" name="proceso" value="termino" required><span>Ya terminé</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Me sentí escuchado o escuchada, y con respeto.</legend>
+          <div class="escala"><label><input type="radio" name="escucha" value="1" required aria-label="1, Nada"><span>1</span></label><label><input type="radio" name="escucha" value="2" required><span>2</span></label><label><input type="radio" name="escucha" value="3" required><span>3</span></label><label><input type="radio" name="escucha" value="4" required><span>4</span></label><label><input type="radio" name="escucha" value="5" required aria-label="5, Por completo"><span>5</span></label></div>
+          <div class="extremos" aria-hidden="true"><span>Nada</span><span>Por completo</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Trabajamos en lo que era importante para mí.</legend>
+          <div class="escala"><label><input type="radio" name="importante" value="1" required aria-label="1, Nada"><span>1</span></label><label><input type="radio" name="importante" value="2" required><span>2</span></label><label><input type="radio" name="importante" value="3" required><span>3</span></label><label><input type="radio" name="importante" value="4" required><span>4</span></label><label><input type="radio" name="importante" value="5" required aria-label="5, Por completo"><span>5</span></label></div>
+          <div class="extremos" aria-hidden="true"><span>Nada</span><span>Por completo</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>En general, ¿cómo ha sido tu experiencia?</legend>
+          <div class="escala"><label><input type="radio" name="general" value="1" required aria-label="1, Muy mala"><span>1</span></label><label><input type="radio" name="general" value="2" required><span>2</span></label><label><input type="radio" name="general" value="3" required><span>3</span></label><label><input type="radio" name="general" value="4" required><span>4</span></label><label><input type="radio" name="general" value="5" required aria-label="5, Muy buena"><span>5</span></label></div>
+          <div class="extremos" aria-hidden="true"><span>Muy mala</span><span>Muy buena</span></div>
+        </fieldset>
+        <fieldset>
+          <legend id="l-mejora">¿Qué mantendrías o cambiarías?</legend>
+          <textarea name="mejora" maxlength="1000" aria-labelledby="l-mejora"></textarea>
+          <p class="ayuda">Opcional. Solo lo leo yo; nunca se publica.</p>
+        </fieldset>
+
+        <fieldset id="publico" hidden>
+          <legend>¿Quieres dejar unas palabras para mi web?</legend>
+          <p class="ayuda" style="margin-top:0">Es opcional y aparte de lo anterior. Puedes contar cómo fue el trato o la forma de trabajar. Mejor sin detalles de salud, de otras personas ni de tu vida que permitan reconocerte.</p>
+          <div class="bloque">
+            <label class="et" for="texto">Comentario público</label>
+            <textarea id="texto" name="texto" maxlength="280"></textarea>
+          </div>
+          <div id="firma" hidden>
+            <div class="bloque" role="radiogroup" aria-labelledby="et-forma">
+              <p class="et" id="et-forma">¿Cómo quieres aparecer?</p>
+              <div class="tres">
+                <label><input type="radio" name="forma" value="nombre"><span>Primer nombre</span></label>
+                <label><input type="radio" name="forma" value="inicial"><span>Inicial</span></label>
+                <label><input type="radio" name="forma" value="ninguno" checked><span>Sin nombre</span></label>
+              </div>
+            </div>
+            <div class="bloque" id="c-nombre" hidden>
+              <label class="et" for="nombre" id="et-nombre">Tu primer nombre</label>
+              <input type="text" id="nombre" maxlength="20" autocomplete="off">            </div>
+            <p class="vista" id="vista"></p>
+            <div class="bloque">
+              <label class="marca"><input type="checkbox" id="autoriza"><span>Autorizo a Juan Boya a publicar este comentario en su página web, tal como aparece arriba. Entiendo que cualquiera podrá leerlo y que así se sabrá que quien firma asistió a consulta psicológica, un dato sensible que no estoy obligado a compartir. Puedo pedir que lo retire cuando quiera, sin dar razones, escribiendo por WhatsApp al +57 300 209 3912 e indicando cuál es.</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="btn btn-primario" id="enviar" type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <script src="assets/opiniones-config.js"></script>
+  <script type="module">
+    const V = "https://www.gstatic.com/firebasejs/11.6.1/";
+    const O = window.OPINIONES;
+    const $ = s => document.querySelector(s), f = $("#f");
+    const cod = location.hash.slice(1);
+    const estado = (t, x) => {
+      f.hidden = true; $("#estado").hidden = false; $("#estado").replaceChildren();
+      const h = document.createElement("h1"); h.textContent = t; const p = document.createElement("p"); p.className = "lead"; p.textContent = x;
+      $("#estado").append(h, p); scrollTo(0, 0); h.tabIndex = -1; h.style.outline = "none"; h.focus();
+    };
+    const val = n => (f.querySelector('input[name="' + n + '"]:checked') || {}).value;
+    const nombreLimpio = () => {
+      const n = ($("#nombre").value.trim().split(/\s+/)[0] || "").replace(/[^\p{L}'’-]/gu, "").replace(/^[^\p{L}]+/u, "");
+      return n ? n[0].toLocaleUpperCase("es") + n.slice(1) : "";
+    };
+    const firma = () => val("forma") === "ninguno" ? "" : val("forma") === "inicial" ? nombreLimpio().slice(0, 1) : nombreLimpio();
+    function pintar() {
+      const term = val("proceso") === "termino", hay = term && $("#texto").value.trim().length > 0;
+      $("#publico").hidden = !term; $("#firma").hidden = !hay;
+      $("#c-nombre").hidden = val("forma") === "ninguno"; $("#et-nombre").textContent = val("forma") === "inicial" ? "Tu inicial" : "Tu primer nombre"; $("#nombre").maxLength = val("forma") === "inicial" ? 1 : 20;
+      const q = firma();
+      $("#vista").textContent = "«" + $("#texto").value.trim() + "» — " + (q ? q + (val("forma") === "inicial" ? "." : "") : "Consultante");
+    }
+    // Si cambia lo que se publicará, la autorización se vuelve a pedir.
+    f.addEventListener("input", e => { if (e.target.matches("#texto, #nombre, [name=forma]")) $("#autoriza").checked = false; if (e.target.name === "forma" && val("forma") === "inicial") $("#nombre").value = nombreLimpio().slice(0, 1); pintar(); });
+
+    const falla = (t, donde) => { $("#error").textContent = t; $("#error").hidden = false; if (donde) donde.focus(); };
+    let fs, db;
+    f.addEventListener("submit", async e => {
+      e.preventDefault(); $("#error").hidden = true;
+      for (const n of ["proceso", "escucha", "importante", "general"])
+        if (!val(n)) { const i = f.querySelector('[name="' + n + '"]'); i.closest("fieldset").scrollIntoView({ block: "center" }); return falla("Falta responder: " + i.closest("fieldset").querySelector("legend").textContent, i); }
+      const texto = $("#texto").value.trim(), pub = val("proceso") === "termino" && texto.length > 0;
+      if (pub) {
+        if (texto.length < 3) return falla("El comentario público es muy corto. Amplíalo o bórralo.", $("#texto"));
+        if (val("forma") !== "ninguno" && nombreLimpio().length < (val("forma") === "inicial" ? 1 : 2)) return falla(val("forma") === "inicial" ? "Escribe tu inicial o elige «Sin nombre»." : "Escribe tu primer nombre o elige «Sin nombre».", $("#nombre"));
+        if (!$("#autoriza").checked) return falla("Para publicar el comentario falta marcar la autorización. Si prefieres no publicarlo, bórralo y envía.", $("#autoriza"));
+      }
+      $("#enviar").disabled = true; $("#enviar").textContent = "Enviando…";
+      try {
+        const b = fs.writeBatch(db);
+        b.update(fs.doc(db, "invitaciones", cod), { usada: true });
+        b.set(fs.doc(db, "respuestas", cod), { proceso: val("proceso"), escucha: +val("escucha"), importante: +val("importante"), general: +val("general"),
+          mejora: f.mejora.value.trim(), recibida: fs.serverTimestamp() });
+        if (pub) b.set(fs.doc(db, "comentarios", cod), { texto, forma: val("forma"), nombre: firma(), autoriza: true, version: O.version, recibido: fs.serverTimestamp() });
+        await b.commit();
+        estado("Gracias por tomarte este momento.", pub ? "Recibí tus respuestas. Tu comentario se revisa antes de publicarse." : "Recibí tus respuestas.");
+      } catch (err) {
+        $("#enviar").disabled = false; $("#enviar").textContent = "Enviar";
+        falla(err.code === "permission-denied" ? "Este enlace ya se usó o venció, así que no se pudo enviar. Pídeme uno nuevo por WhatsApp." : "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo; tus respuestas siguen aquí.");
+      }
+    });
+
+    const noSirve = () => estado("Este enlace no está disponible.", "Puede que ya se haya usado o que haya vencido. Si quieres dejar tu opinión, pídeme uno nuevo por WhatsApp.");
+    (async () => {
+      if (!O.activo || !/^[A-Za-z0-9]{20}$/.test(cod)) return noSirve();
+      try {
+        const { initializeApp } = await import(V + "firebase-app.js"); fs = await import(V + "firebase-firestore.js");
+        db = fs.getFirestore(initializeApp(O.firebase));
+        if (O.emulador) fs.connectFirestoreEmulator(db, "127.0.0.1", 8088);
+        const i = await fs.getDoc(fs.doc(db, "invitaciones", cod));
+        if (!i.exists() || i.data().usada || i.data().vence.toMillis() < Date.now() - 864e5) return noSirve();
+        $("#estado").hidden = true; f.hidden = false; pintar();
+      } catch { estado("No se pudo abrir la encuesta.", "Revisa tu conexión y vuelve a cargar la página."); }
+    })();
+  </script>
+</body>
+</html>
